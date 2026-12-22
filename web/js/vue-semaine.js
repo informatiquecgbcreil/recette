@@ -176,7 +176,7 @@ function equilibre(repas) {
         b.etat === 'manque' && idees(b.cle, repas.flat())))),
       h('p', { class: 'aide' }, 'Popote ne voit que les repas prévus ici, ni le petit-déjeuner ni la cantine. Une semaine, ça s’équilibre, un repas seul, non.'),
     ],
-    h('a', { class: 'reprise', href: '#/sante' }, icone('coeur'), lireProfil() ? 'Mon équilibre et mon objectif' : 'Adapter à mon âge, ma santé, mon objectif'));
+    h('a', { class: 'reprise', href: '#/sante' }, icone('coeur'), lireProfil() ? 'Mes repères et mon objectif' : 'Adapter à mon âge, ma santé, mon objectif'));
 }
 
 function idees(cle, prevues) {

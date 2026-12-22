@@ -1,6 +1,7 @@
 import * as carnet from './carnet.js';
 import { reste } from './courses.js';
 import { annoncer, h, icone } from './dom.js';
+import { reprendreDuDrive } from './drive.js';
 import { extraireRecette, adresseSure } from './extraction.js';
 import { installerBarre, minuteursEnCours } from './minuteurs.js';
 import { ecouter, emettre, garderEcranAllume, installerMiseAJour, ouvrirPage, prendrePage, pret, surAndroid } from './pont.js';
@@ -42,10 +43,10 @@ function afficher() {
   routeAffichee = route;
 
   const manque = reste();
-  const rubrique = { courses: 'courses', placard: 'placard', semaine: 'semaine', sante: 'semaine' }[page] ?? 'carnet';
-  onglets.replaceChildren(...[['carnet', 'Carnet'], ['semaine', 'Semaine'], ['courses', 'Courses'], ['placard', 'Placard']].map(([cle, titre]) => h('a', {
+  const rubrique = { courses: 'courses', placard: 'placard', semaine: 'semaine', sante: 'sante' }[page] ?? 'carnet';
+  onglets.replaceChildren(...[['carnet', 'Carnet'], ['semaine', 'Semaine'], ['courses', 'Courses'], ['placard', 'Placard'], ['sante', 'Santé']].map(([cle, titre]) => h('a', {
     href: cle === 'carnet' ? '#/' : `#/${cle}`, 'aria-current': cle === rubrique ? 'page' : null,
-  }, icone(cle), titre, cle === 'courses' && manque > 0 && h('span', { class: 'pastille', 'aria-label': `${manque} à acheter` }, String(manque)))));
+  }, icone(cle === 'sante' ? 'coeur' : cle), titre, cle === 'courses' && manque > 0 && h('span', { class: 'pastille', 'aria-label': `${manque} à acheter` }, String(manque)))));
   proposerMiseAJour();
 }
 
@@ -92,6 +93,14 @@ ecouter('partage', (texte) => {
   else collerTexte(String(texte));
 });
 
+/** Retour du site du drive : ce qui est au panier se coche dans la liste. */
+ecouter('drive', () => {
+  const n = reprendreDuDrive();
+  if (!n) return;
+  afficher();
+  annoncer(n > 1 ? `${n} articles au panier, cochés dans la liste` : 'Un article au panier, coché dans la liste');
+});
+
 ecouter('import', (contenu) => {
   try {
     const n = restaurer(contenu);
@@ -134,6 +143,7 @@ window.addEventListener('hashchange', () => {
 });
 window.addEventListener('rafraichir', afficher);
 installerBarre(document.getElementById('minuteurs'));
+reprendreDuDrive(); // appli fermée pendant les courses au drive
 afficher();
 pret();
 if (!surAndroid) document.documentElement.classList.add('navigateur');

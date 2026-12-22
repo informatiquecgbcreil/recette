@@ -1,14 +1,17 @@
 import { ajouterLigne, cocher, enTexte, parRayon, retirerCoches, vider } from './courses.js';
+import { monMagasin, pourLeDrive } from './drive.js';
 import { annoncer, h, icone } from './dom.js';
 import { nettoyerLigne } from './ingredients.js';
 import { rangerLesCourses } from './placard.js';
-import { partager } from './pont.js';
+import { ouvrirDrive, partager } from './pont.js';
 
 const rafraichir = () => window.dispatchEvent(new Event('rafraichir'));
 
 export function vueCourses() {
   const rayons = parRayon();
   const coches = rayons.flatMap((r) => r.articles).filter((a) => a.fait).length;
+  const aPrendre = pourLeDrive();
+  const magasin = monMagasin();
   return h('main', { class: 'courses' },
     h('h1', {}, 'Courses'),
     h('form', {
@@ -31,6 +34,12 @@ export function vueCourses() {
         h('span', {}, h('span', { class: 'article' }, a.nom), a.mesure && [' ', h('strong', {}, a.mesure)],
           recettes.length > 0 && h('small', {}, a.entrees.length > 1 ? `${a.entrees.map((e) => e.ligne.replace(/\s*\(.*/, '')).join(' + ')}, pour : ${recettes.join(' ; ')}` : `Pour : ${recettes[0]}`))));
     })))),
+
+    aPrendre.length > 0 && h('section', { class: 'drive' },
+      h('h2', {}, 'Leclerc Drive'),
+      h('p', {}, 'Popote ouvre le site du magasin et y cherche chaque article. Choisir les produits, commander et payer se fait sur le site.'),
+      h('button', { class: 'principal', onclick: () => ouvrirDrive(aPrendre) }, icone('courses'), 'Remplir mon panier au drive'),
+      magasin && h('p', { class: 'aide' }, `Magasin : ${magasin}. Pour en changer : « Liste », en bas du site.`)),
 
     rayons.length > 0 && h('div', { class: 'boutons' },
       h('button', { onclick: async () => (await partager('Courses', enTexte())) === 'copie' && annoncer('Liste copiée') }, icone('partage'), 'Envoyer la liste'),

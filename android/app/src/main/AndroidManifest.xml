@@ -54,6 +54,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".DriveActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|fontScale"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <receiver android:name=".MinuteurReceiver" android:exported="false" />
         <receiver android:name=".InstallationReceiver" android:exported="false">
             <intent-filter>

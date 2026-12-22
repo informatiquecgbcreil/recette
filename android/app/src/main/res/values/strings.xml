@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="nom">Popote</string>
     <string name="ajouter">Ajouter à mon carnet</string>
     <string name="fermer">Fermer</string>
@@ -11,4 +11,19 @@
     <string name="rouvrir">Toucher pour rouvrir l’appli.</string>
     <string name="arreter">Arrêter</string>
     <string name="page_illisible">La page n’est pas encore prête. Réessayer dans un instant.</string>
+    <string name="drive_choisir">D’abord, choisir son magasin sur le site</string>
+    <string name="drive_trouve">Magasin trouvé !</string>
+    <string name="drive_attente">Articles à chercher : %1$d</string>
+    <string name="drive_commencer">Commencer</string>
+    <string name="drive_rang" tools:ignore="PluralsCandidate">Article %1$d sur %2$d</string>
+    <string name="drive_compte" tools:ignore="PluralsCandidate">Au panier : %1$d sur %2$d</string>
+    <string name="drive_passer">Passer</string>
+    <string name="drive_au_panier">C’est au panier</string>
+    <string name="drive_pas_pris">Pas encore pris</string>
+    <string name="drive_fini">Liste terminée. Reste à commander sur le site.</string>
+    <string name="drive_revoir">Revoir le reste</string>
+    <string name="drive_retour">Retour à Popote</string>
+    <string name="drive_liste">Liste</string>
+    <string name="drive_changer">Changer de magasin</string>
+    <string name="drive_copie">« %1$s » est copié. Le coller dans la recherche du site.</string>
 </resources>

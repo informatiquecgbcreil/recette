@@ -11,10 +11,10 @@ export function vueSante() {
   const profil = sante.lireProfil();
   const s = sante.situation();
   return h('main', { class: 'sante' },
-    h('h1', {}, 'Mon équilibre'),
+    h('h1', {}, 'Santé'),
     h('p', { class: 'aide' }, 'Ces informations restent dans ce téléphone. Elles ne partent ni sur internet, ni dans la sauvegarde des recettes.'),
     !profil ? [
-      h('p', {}, 'Avec l’âge, la taille, le poids et l’état de santé, Popote donne des repères adaptés et signale dans les recettes ce qui demande de l’attention.'),
+      h('p', {}, 'Avec l’âge, la taille, le poids et l’état de santé, Popote donne des repères adaptés, propose un objectif de poids quand c’est utile, et signale dans les recettes ce qui demande de l’attention.'),
       h('div', { class: 'boutons' }, h('button', { class: 'principal', onclick: () => remplir() }, 'Commencer')),
     ] : [
       s.alertes.map((t) => h('p', { class: 'attention forte' }, t)),

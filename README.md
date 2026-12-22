@@ -7,14 +7,15 @@ Un carnet de recettes pour Android. On lit une recette sur le site de son autric
 - **Courses** : la liste est rangée par rayon et additionne les recettes entre elles. 3 jaunes et 4 blancs, ça fait 4 œufs à acheter.
 - **Placard** : noter ce qu'il y a à la maison, et voir quelles recettes sont faisables, ce qui manque, ce qu'il faut finir avant que ça se perde.
 - **Semaine** : prévoir les repas, puis faire les courses des sept jours d'un coup, sans racheter ce qui est au placard.
+- **Drive** : le site de Leclerc Drive s'ouvre dans Popote, qui y cherche les articles de la liste un par un.
 - **Pas à pas** : une étape par écran en gros caractères, avec les ingrédients de l'étape. L'écran reste allumé.
 - **Minuteurs** : proposés d'après les durées du texte, réglables, plusieurs à la fois. Ils sonnent téléphone verrouillé.
 - **Remplacements** : plus d'œufs ? Des équivalents avec la bonne quantité, et ce que ça change au résultat.
 - **Calories** : une estimation par part, avec le détail et ce qui n'a pas pu être compté.
-- **Équilibre** : la semaine comparée aux repères de Santé publique France et, pour qui le souhaite, des repères selon l'âge, la taille, le poids et l'état de santé.
+- **Santé** : la semaine comparée aux repères de Santé publique France et, pour qui le souhaite, des repères et un objectif de poids selon l'âge, la taille, le poids et l'état de santé.
 - **À ma façon** : tout est modifiable, et la version d'origine reste à portée de doigt.
 
-Pas de compte, pas de serveur, pas de publicité ajoutée. Popote ne se connecte que pour ouvrir les sites de cuisine,
+Pas de compte, pas de serveur, pas de publicité ajoutée. Popote ne se connecte que pour ouvrir les sites de cuisine et du drive,
 charger leurs photos et chercher ses mises à jour. Les recettes restent sur le téléphone (et dans sa sauvegarde
 Google, si elle est activée). Les informations de santé, elles, ne quittent jamais le téléphone.
 
@@ -54,6 +55,19 @@ Sources : [HAS, surpoids et obésité](https://www.has-sante.fr/jcms/c_964938/fr
 [Manger Bouger](https://www.mangerbouger.fr/l-essentiel/les-recommandations-sur-l-alimentation-l-activite-physique-et-la-sedentarite),
 [Santé.fr, grossesse](https://www.sante.fr/quels-aliments-eviter-et-quelles-precautions-prendre-quand-est-enceinte), équation de Mifflin-St Jeor
 et niveaux d'activité de l'[EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/3005).
+
+## Drive : ce que fait Popote, et ce qu'elle ne fait pas
+
+Leclerc n'offre pas d'accès public à son drive pour les autres applis. Popote ouvre donc le vrai site, avec la liste de courses en dessous.
+
+- Elle lance la recherche de chaque article (« beurre demi-sel bien mou » devient « beurre demi-sel »).
+- La personne choisit le produit, le met au panier, commande et paie elle-même, sur le site.
+- Popote ne lit ni les pages, ni les prix, ni le compte, et n'appuie sur rien à la place de la personne. Elle regarde seulement
+  l'adresse affichée, pour savoir quel magasin est choisi.
+- « C'est au panier » coche l'article dans la liste de courses.
+
+L'adresse de recherche est décrite dans `Recherche.java`. Si Leclerc la change, Popote copie les mots à coller dans la recherche du site,
+puis retient la nouvelle adresse. Projet indépendant, sans lien avec E.Leclerc.
 
 ## Mises à jour
 

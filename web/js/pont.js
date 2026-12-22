@@ -30,6 +30,11 @@ export function ouvrirPage(url) {
   if (natif) natif.ouvrirPage(url);
   else window.open(url, '_blank', 'noopener');
 }
+/** Le site du drive, avec la liste d'articles en dessous. Au retour, l'événement « drive » est envoyé. */
+export function ouvrirDrive(articles) {
+  if (natif) natif.ouvrirDrive(JSON.stringify(articles));
+  else window.open('https://www.leclercdrive.fr/', '_blank', 'noopener');
+}
 export const prendrePage = () => JSON.parse(natif?.prendrePage() || 'null');
 
 let verrou = null;
@@ -92,7 +97,7 @@ export const version = () => natif?.version() ?? 'navigateur';
 export const chercherMiseAJour = (manuel) => natif?.chercherMiseAJour(Boolean(manuel));
 export const installerMiseAJour = () => natif?.installerMiseAJour();
 
-// Événements envoyés par Android : page, partage, import, exporte, maj, minuteur
+// Événements envoyés par Android : page, partage, drive, import, exporte, maj, minuteur
 const ecouteurs = {};
 export const ecouter = (type, fonction) => { ecouteurs[type] = fonction; };
 export const emettre = (type, donnees) => ecouteurs[type]?.(donnees);

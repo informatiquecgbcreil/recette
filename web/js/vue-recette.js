@@ -232,7 +232,7 @@ function choisirLesCourses(r) {
 
 // --- Calories ---
 
-/** Selon ce qui est coché dans « Mon équilibre ». */
+/** Selon ce qui est coché dans l'onglet « Santé ». */
 function pourMaSante(r) {
   const phrases = r.ingredients.length ? alertes(r, lireProfil()?.conditions ?? []) : [];
   return phrases.length > 0 && h('section', {}, h('h2', {}, 'À savoir pour ma santé'),

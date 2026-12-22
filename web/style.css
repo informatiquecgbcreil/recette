@@ -199,6 +199,8 @@ details .puces { margin-block: .6rem .8rem; }
 .aujourdhui a { display: block; padding: .4rem 0; color: inherit; text-decoration: none; }
 .aujourdhui span { color: var(--encre-2); }
 .periode { display: flex; align-items: center; justify-content: space-between; gap: .6rem; text-align: center; font-size: 1.1rem; }
+.drive .principal { margin-top: .8rem; }
+.drive .aide { margin-top: .6rem; }
 .jour { border-top: 1px solid var(--trait); padding-top: .8rem; }
 .jour h2 { font-size: 1.2rem; }
 .ce-jour h2 { color: var(--bleu); }
@@ -277,9 +279,9 @@ dialog .corps form { margin-top: 1.2rem; }
 .reglage label { flex: 1; display: grid; text-align: center; color: var(--encre-2); }
 .reglage input { text-align: center; font-size: 1.7rem; font-weight: 700; color: var(--encre); padding: .3rem; }
 #onglets { display: flex; background: var(--feuille); border-top: 1px solid var(--trait); padding-bottom: var(--bas); }
-#onglets a { flex: 1 1 0; min-width: 0; position: relative; display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: 3.9rem; color: var(--encre-2); text-decoration: none; font-size: .88rem; font-weight: 600; box-shadow: inset 0 3px transparent; }
+#onglets a { flex: 1 1 0; min-width: 0; position: relative; display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: 3.9rem; color: var(--encre-2); text-decoration: none; font-size: clamp(.72rem, 3.6vw, .88rem); font-weight: 600; box-shadow: inset 0 3px transparent; }
 #onglets .icone { width: 1.6rem; height: 1.6rem; }
-#onglets .pastille { position: absolute; top: .3rem; left: calc(50% + .5rem); min-width: 1.4rem; font-size: .78rem; line-height: 1.4rem; }
+#onglets .pastille { position: absolute; top: .3rem; left: calc(50% + .2rem); min-width: 1.4rem; font-size: .78rem; line-height: 1.4rem; }
 #onglets a[aria-current] { color: var(--bleu); box-shadow: inset 0 3px var(--bleu); }
 .pastille { background: var(--bleu); color: var(--sur-bleu); border-radius: 1rem; min-width: 1.6rem; padding: 0 .4rem; font-size: .85rem; text-align: center; }
 

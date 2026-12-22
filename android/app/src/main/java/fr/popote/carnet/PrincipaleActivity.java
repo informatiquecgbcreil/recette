@@ -50,6 +50,7 @@ public class PrincipaleActivity extends Activity {
     private static final int PAGE = 1;
     private static final int EXPORT = 2;
     private static final int IMPORT = 3;
+    private static final int DRIVE = 4;
     private static final long ENTRE_DEUX_VERIFICATIONS = 6 * 3600 * 1000L;
 
     /** L'écran en cours, s'il y en a un (oublié dans onDestroy). À n'utiliser que depuis le fil principal. */
@@ -191,6 +192,7 @@ public class PrincipaleActivity extends Activity {
             if (resultat == RESULT_OK && donnees != null) envoyer("exporte", String.valueOf(ecrireVers(donnees.getData(), contenu)));
             return;
         }
+        if (demande == DRIVE) envoyer("drive", "null");
         if (resultat != RESULT_OK) return;
         if (demande == PAGE) envoyer("page", "null");
         if (demande == IMPORT && donnees != null) {
@@ -293,6 +295,12 @@ public class PrincipaleActivity extends Activity {
         @JavascriptInterface
         public void ouvrirPage(String url) {
             runOnUiThread(() -> PageActivity.ouvrir(PrincipaleActivity.this, url, PAGE));
+        }
+
+        /** articles : [{ cle, nom, mesure, mots }] */
+        @JavascriptInterface
+        public void ouvrirDrive(String articles) {
+            runOnUiThread(() -> DriveActivity.ouvrir(PrincipaleActivity.this, articles, DRIVE));
         }
 
         /** La page rapportée par PageActivity, une seule fois. */
