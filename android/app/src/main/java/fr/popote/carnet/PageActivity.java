@@ -14,6 +14,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
@@ -85,7 +86,8 @@ public class PageActivity extends Activity {
         Habillage.appliquer(this, racine);
 
         regler(progres);
-        if (etat == null || web.restoreState(etat) == null) web.loadUrl(enHttps(getIntent().getData()));
+        String adresse = etat == null ? null : etat.getString("adresse");
+        web.loadUrl(adresse != null ? adresse : enHttps(getIntent().getData()));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::retour);
@@ -220,7 +222,7 @@ public class PageActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle etat) {
         super.onSaveInstanceState(etat);
-        web.saveState(etat);
+        etat.putString("adresse", web.getUrl());
     }
 
     @Override
@@ -237,6 +239,7 @@ public class PageActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        ((ViewGroup) web.getParent()).removeView(web);
         web.destroy();
         super.onDestroy();
     }

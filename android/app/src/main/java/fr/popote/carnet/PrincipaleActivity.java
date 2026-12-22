@@ -66,6 +66,10 @@ public class PrincipaleActivity extends Activity {
     @Override
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
+        if (etat == null && !isTaskRoot() && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)) {
+            finish(); // déjà ouvert : Android va simplement ramener l'écran existant au premier plan
+            return;
+        }
         active = this;
         racine = new FrameLayout(this);
         setContentView(racine);
@@ -101,7 +105,7 @@ public class PrincipaleActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle etat) {
         super.onSaveInstanceState(etat);
-        etat.putString("adresse", web.getUrl());
+        if (web != null) etat.putString("adresse", web.getUrl());
     }
 
     @Override
@@ -109,8 +113,14 @@ public class PrincipaleActivity extends Activity {
         super.onStart();
         if (!BuildConfig.DEBUG && System.currentTimeMillis() - derniereVerification > ENTRE_DEUX_VERIFICATIONS) {
             derniereVerification = System.currentTimeMillis();
-            MiseAJour.chercher(this, false);
+            MiseAJour.chercher(false);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        MiseAJour.reprendre();
     }
 
     @Override
@@ -122,8 +132,10 @@ public class PrincipaleActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (active == this) active = null;
-        racine.removeAllViews();
-        web.destroy();
+        if (web != null) {
+            racine.removeAllViews();
+            web.destroy();
+        }
         super.onDestroy();
     }
 
@@ -331,7 +343,7 @@ public class PrincipaleActivity extends Activity {
             Intent envoi = new Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_SUBJECT, titre).putExtra(Intent.EXTRA_TEXT, texte);
             Intent choix = Intent.createChooser(envoi, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS,
-                    new ComponentName[] {new ComponentName(PrincipaleActivity.this, PrincipaleActivity.class)});
+                    new ComponentName[] {new ComponentName(PrincipaleActivity.this, PartageActivity.class)});
             runOnUiThread(() -> startActivity(choix));
         }
 
@@ -358,7 +370,7 @@ public class PrincipaleActivity extends Activity {
 
         @JavascriptInterface
         public void chercherMiseAJour(boolean manuel) {
-            runOnUiThread(() -> MiseAJour.chercher(PrincipaleActivity.this, manuel));
+            runOnUiThread(() -> MiseAJour.chercher(manuel));
         }
 
         @JavascriptInterface

@@ -22,7 +22,9 @@ public class InstallationReceiver extends BroadcastReceiver {
             case PackageInstaller.STATUS_PENDING_USER_ACTION:
                 @SuppressWarnings("deprecation") // la nouvelle forme demande Android 13
                 Intent confirmation = signal.getParcelableExtra(Intent.EXTRA_INTENT);
-                if (confirmation != null) contexte.startActivity(confirmation.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                if (confirmation == null) break;
+                MiseAJour.aConfirmer = true;
+                contexte.startActivity(confirmation.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 break;
             case PackageInstaller.STATUS_SUCCESS:
                 break; // Android referme l'appli ; la suite est dans inviterARouvrir

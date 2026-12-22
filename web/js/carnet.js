@@ -6,7 +6,7 @@ let recettes = charger('recettes', []);
 let brouillon = charger('brouillon', null);
 
 const nouvelId = () => `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-const copie = (x) => structuredClone(x);
+const copie = (x) => JSON.parse(JSON.stringify(x));
 
 export const toutes = () => [...recettes].sort((a, b) => b.cree - a.cree);
 export const trouver = (id) => (id === 'brouillon' ? brouillon : recettes.find((r) => r.id === id)) ?? null;

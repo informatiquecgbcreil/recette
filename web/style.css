@@ -184,7 +184,7 @@ input[type="checkbox"] { width: 1.6rem; height: 1.6rem; min-height: 0; flex: non
 .cases:has(+ button) { margin-bottom: 1rem; }
 
 /* Cuisine */
-.cuisine { min-height: calc(100dvh - 1.2rem); padding-top: .6rem; gap: .8rem; grid-template-rows: auto auto 1fr auto; }
+.cuisine { min-height: calc(100vh - 1.2rem); min-height: calc(100dvh - 1.2rem); padding-top: .6rem; gap: .8rem; grid-template-rows: auto auto 1fr auto; }
 .en-cuisine { padding-bottom: 0; }
 .en-cuisine #onglets { display: none; }
 .en-cuisine.avec-minuteurs { padding-bottom: calc(4.6rem + var(--bas)); }

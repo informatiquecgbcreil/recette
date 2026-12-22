@@ -33,17 +33,19 @@ final class MiseAJour {
     private static final ExecutorService EN_FOND = Executors.newSingleThreadExecutor();
     private static final Handler ECRAN = new Handler(Looper.getMainLooper());
     private static JSONObject disponible;
+    /** Android affiche sa demande de confirmation. Fil principal seulement. */
+    static boolean aConfirmer;
 
     private MiseAJour() { }
 
     /** Une recherche automatique qui échoue (hors connexion…) reste silencieuse. */
-    static void chercher(Context contexte, boolean manuel) {
+    static void chercher(boolean manuel) {
         EN_FOND.execute(() -> {
             try {
                 JSONObject derniere = new JSONObject(new String(telecharger("version.json"), StandardCharsets.UTF_8));
                 if (derniere.getInt("numero") > BuildConfig.VERSION_CODE) {
                     disponible = derniere;
-                    prevenir("disponible", derniere.getString("version"), derniere.optString("nouveautes"), null);
+                    proposer();
                 } else if (manuel) {
                     prevenir("aJour", null, null, null);
                 }
@@ -51,6 +53,19 @@ final class MiseAJour {
                 Log.i(TAG, "Pas de réponse sur les mises à jour : " + erreur);
                 if (manuel) prevenir("erreur", null, null, null);
             }
+        });
+    }
+
+    private static void proposer() {
+        prevenir("disponible", disponible.optString("version"), disponible.optString("nouveautes"), null);
+    }
+
+    /** De retour dans l'appli : si la confirmation a été refermée sans réponse, on repropose. */
+    static void reprendre() {
+        if (!aConfirmer) return;
+        aConfirmer = false;
+        EN_FOND.execute(() -> {
+            if (disponible != null) proposer();
         });
     }
 
