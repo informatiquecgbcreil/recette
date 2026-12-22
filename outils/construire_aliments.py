@@ -25,6 +25,7 @@ COLONNES = {
     "lipides": "Lipides (g/100 g)",
     "fibres": "Fibres alimentaires (g/100 g)",
     "alcool": "Alcool (g/100 g)",
+    "sel": "Sel chlorure de sodium (g/100 g)",
 }
 
 
@@ -97,13 +98,16 @@ def main():
     for a in lire_referentiel():
         code = a.pop("code")
         if code:
-            if code not in ciqual:
-                sys.exit(f"{a['id']} : code Ciqual {code} introuvable")
-            c = ciqual[code]
-            a["ciqual"] = {"code": code, "nom": c["nom"]}
+            parts = [(x.split("*")[0], float((x.split("*") + ["1"])[1])) for x in code.split("+")]
+            for c, _ in parts:
+                if c not in ciqual:
+                    sys.exit(f"{a['id']} : code Ciqual {c} introuvable")
+            a["ciqual"] = {"code": code, "nom": " + ".join(ciqual[c]["nom"] for c, _ in parts)}
+            somme = lambda cle: sum((ciqual[c][cle] or 0) * part for c, part in parts)
             a["pour100g"] = {
-                "kcal": round(c["kcal"]),
-                **{k: round(c[k] or 0, 1) for k in ("proteines", "glucides", "lipides")},
+                "kcal": round(somme("kcal")),
+                **{k: round(somme(k), 1) for k in ("proteines", "glucides", "lipides")},
+                "sel": round(somme("sel"), 2),
             }
         lignes.append("  " + json.dumps(a, ensure_ascii=False))
     SORTIE.write_text(

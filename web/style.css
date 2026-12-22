@@ -87,7 +87,7 @@ button:disabled { opacity: .45; cursor: default; }
 .boutons { display: flex; flex-wrap: wrap; gap: .6rem; }
 .boutons:empty { display: none; }
 .actions button { flex: 1 1 10rem; min-height: 3.5rem; }
-input, textarea {
+input, textarea, select {
   font: inherit; color: inherit; background: var(--feuille); border: 2px solid var(--trait); border-radius: .7rem;
   min-height: 3rem; padding: .5rem .8rem; width: 100%;
 }
@@ -183,6 +183,52 @@ input[type="checkbox"] { width: 1.6rem; height: 1.6rem; min-height: 0; flex: non
 .fait .article, .fait strong { text-decoration: line-through; color: var(--encre-2); }
 .cases:has(+ button) { margin-bottom: 1rem; }
 
+/* Placard */
+.puces { display: flex; flex-wrap: wrap; gap: .5rem; }
+.puces button { min-height: 2.8rem; padding: .3rem .8rem; font-weight: 500; }
+.puces button[aria-pressed="true"], .a-finir[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+form > .puces:not(:empty) { margin-top: .6rem; }
+details .puces { margin-block: .6rem .8rem; }
+.recettes .complet { color: var(--herbe) !important; font-weight: 600; }
+.stock li { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--trait); }
+.stock li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.a-finir { min-height: 2.6rem; padding: .2rem .8rem; font-weight: 500; }
+
+/* Semaine */
+.aujourdhui { border-left: .3rem solid var(--safran); padding-left: .8rem; }
+.aujourdhui a { display: block; padding: .4rem 0; color: inherit; text-decoration: none; }
+.aujourdhui span { color: var(--encre-2); }
+.periode { display: flex; align-items: center; justify-content: space-between; gap: .6rem; text-align: center; font-size: 1.1rem; }
+.jour { border-top: 1px solid var(--trait); padding-top: .8rem; }
+.jour h2 { font-size: 1.2rem; }
+.ce-jour h2 { color: var(--bleu); }
+.moment { display: flex; align-items: flex-start; gap: .6rem; padding-top: .5rem; }
+.moment h3 { width: 2.8rem; flex: none; margin: 0; line-height: 3rem; font-size: 1rem; color: var(--encre-2); }
+.moment ul { flex: 1; min-width: 0; display: grid; gap: .4rem; }
+.repas { width: 100%; display: grid; justify-items: start; justify-content: start; text-align: left; gap: .1rem; padding: .5rem .8rem; font-weight: 400; background: var(--feuille); }
+.repas strong { line-height: 1.25; font-weight: 600; }
+dialog select { flex: 1 1 0; min-width: 0; padding-inline: .6rem .3rem; }
+dialog [name="jour"] { flex-grow: 2.2; }
+dialog .principal + .champ { margin-top: 1.2rem; }
+.jour > .aide { margin-top: .5rem; }
+.choix .complet { color: var(--herbe); font-weight: 600; }
+.choix .en-cours { color: var(--herbe); }
+
+/* Équilibre */
+.equilibre { display: grid; gap: .7rem; }
+.equilibre .reprise { display: flex; align-items: center; gap: .7rem; }
+.savoir + .aide { margin-top: .5rem; }
+.scene .puces { margin-top: .6rem; }
+.reperes li { display: grid; gap: .2rem; padding: .8rem 0; border-bottom: 1px solid var(--trait); }
+.reperes li > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .8rem; }
+.reperes li > span { color: var(--encre-2); font-size: .95rem; }
+.etat { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; }
+.reperes .bien .etat { color: var(--herbe); }
+.savoir { display: grid; gap: .5rem; }
+.savoir li { border-left: .3rem solid var(--safran); padding: .1rem 0 .1rem .8rem; }
+.attention.forte { border-color: var(--rouge); font-weight: 600; }
+input[type="radio"] { width: 1.6rem; height: 1.6rem; min-height: 0; flex: none; accent-color: var(--herbe); margin: 0; }
+
 /* Cuisine */
 .cuisine { min-height: calc(100vh - 1.2rem); min-height: calc(100dvh - 1.2rem); padding-top: .6rem; gap: .8rem; grid-template-rows: auto auto 1fr auto; }
 .en-cuisine { padding-bottom: 0; }
@@ -231,7 +277,9 @@ dialog .corps form { margin-top: 1.2rem; }
 .reglage label { flex: 1; display: grid; text-align: center; color: var(--encre-2); }
 .reglage input { text-align: center; font-size: 1.7rem; font-weight: 700; color: var(--encre); padding: .3rem; }
 #onglets { display: flex; background: var(--feuille); border-top: 1px solid var(--trait); padding-bottom: var(--bas); }
-#onglets a { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.7rem; color: var(--encre-2); text-decoration: none; font-weight: 600; box-shadow: inset 0 3px transparent; }
+#onglets a { flex: 1 1 0; min-width: 0; position: relative; display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: 3.9rem; color: var(--encre-2); text-decoration: none; font-size: .88rem; font-weight: 600; box-shadow: inset 0 3px transparent; }
+#onglets .icone { width: 1.6rem; height: 1.6rem; }
+#onglets .pastille { position: absolute; top: .3rem; left: calc(50% + .5rem); min-width: 1.4rem; font-size: .78rem; line-height: 1.4rem; }
 #onglets a[aria-current] { color: var(--bleu); box-shadow: inset 0 3px var(--bleu); }
 .pastille { background: var(--bleu); color: var(--sur-bleu); border-radius: 1rem; min-width: 1.6rem; padding: 0 .4rem; font-size: .85rem; text-align: center; }
 
@@ -255,7 +303,7 @@ dialog textarea { margin-top: .6rem; }
 .maj p { flex: 1 1 14rem; white-space: pre-line; }
 .edition .trio { display: flex; gap: .6rem; }
 .edition .trio > * { flex: 1; min-width: 0; margin: .9rem 0 0; align-content: end; }
-.colle { position: sticky; bottom: calc(3.8rem + var(--bas)); background: var(--fond); padding: .7rem 0; }
+.colle { position: sticky; bottom: calc(4rem + var(--bas)); background: var(--fond); padding: .7rem 0; }
 .colle button { flex: 1; }
 
 @media (min-width: 52rem) {

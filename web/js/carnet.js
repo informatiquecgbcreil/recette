@@ -74,7 +74,7 @@ export function revenirALOriginal(r) {
 
 // --- Sauvegarde ---
 
-export const exporter = () => JSON.stringify({ application: 'popote', format: 1, date: new Date().toISOString(), recettes }, null, 1);
+export const pourSauvegarde = () => ({ application: 'popote', format: 1, date: new Date().toISOString(), recettes });
 
 const texte = (x, max = 5000) => (typeof x === 'string' ? x.slice(0, max) : '');
 const nombre = (x, defaut) => (Number.isFinite(x) && x > 0 ? x : defaut);

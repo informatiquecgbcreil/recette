@@ -1,9 +1,9 @@
 # Référentiel d'ingrédients. Une ligne = un ingrédient. Après modification : python outils/construire_aliments.py
-# id | nom affiché | rayon | code Ciqual (- si aucun) | densité g/ml | poids d'une pièce (g) | poids d'autres unités (g) | mots reconnus
+# id | nom affiché | rayon | code Ciqual (- si aucun, code*part+code*part pour un mélange) | densité g/ml | poids d'une pièce (g) | poids d'autres unités (g) | mots reconnus
 # Rayons : legumes, viande, frais, sale, sucre, pain, boisson
 farine|farine de blé|sucre|9435|0.6||verre=120|farine, farine de blé, farine de froment, farine T45, farine T55, farine T65, farine fluide, farine blanche, flour, plain flour, all-purpose flour, wheat flour
 farine_complete|farine complète|sucre|9410|0.6|||farine complète, farine T110, farine T150, farine semi-complète, whole wheat flour, wholemeal flour
-farine_levure|farine avec levure|sucre|9435|0.6|||farine à gâteau, farine avec levure, farine à levure incorporée, self-raising flour, self raising flour
+farine_levure|farine à gâteau|sucre|9435|0.6|||farine à gâteau, farine avec levure, farine à levure incorporée, self-raising flour, self raising flour
 farine_sarrasin|farine de sarrasin|sucre|9540|0.6|||farine de sarrasin, farine de blé noir, sarrasin, blé noir, buckwheat flour
 farine_mais|farine de maïs|sucre|9545|0.6|||farine de maïs, corn flour
 farine_riz|farine de riz|sucre|9520|0.6|||farine de riz, rice flour
@@ -43,8 +43,8 @@ speculoos|spéculoos|sucre|24009|0.4|8||spéculoos, speculoos, speculos
 petit_beurre|petits-beurre|sucre|24015|0.4|8||petit-beurre, petit beurre, biscuits petit beurre, biscuits secs, digestive biscuits
 biscuit_cuillere|biscuits à la cuillère|sucre|24430|0.2|8||biscuits à la cuillère, biscuit cuillère, boudoirs, boudoir, ladyfingers
 pain_epices|pain d'épices|sucre|23200|0.4|30|tranche=30|pain d'épices, pain d'épice
-raisins_secs|raisins secs|sucre|13046|0.65|||raisins secs, raisin sec, raisins de corinthe, raisins blonds, sultanas, raisins
-pruneaux|pruneaux|sucre|13042|0.65|9||pruneaux, pruneau, prunes
+raisins_secs|raisins secs|sucre|13046|0.65|||raisins secs, raisin sec, raisins de corinthe, raisins blonds, sultanas, raisins, raisin
+pruneaux|pruneaux|sucre|13042|0.65|9||pruneaux, pruneau
 abricots_secs|abricots secs|sucre|13001|0.6|8||abricots secs, abricot sec, dried apricots
 dattes|dattes|sucre|13011|0.65|8||dattes, datte, medjool, dates
 figues_seches|figues séchées|sucre|13013|0.6|20||figues sèches, figue séchée, figue sèche
@@ -81,7 +81,7 @@ lait_coco|lait de coco|sale|18041|0.98||brique=200,boite=400|lait de coco, crèm
 lait_soja|boisson au soja|frais|18900|1.03||brique=1000|lait de soja, boisson au soja, boisson soja, soy milk
 lait_amande|boisson à l'amande|frais|18107|1.02||brique=1000|lait d'amande, lait d'amandes, boisson à l'amande, boisson amande, almond milk
 lait_avoine|boisson à l'avoine|frais|18905|1.03||brique=1000|lait d'avoine, boisson à l'avoine, boisson avoine, lait végétal, boisson végétale, oat milk
-creme|crème fraîche|frais|19410|1||pot=200,brique=200,briquette=200|crème, crème fraîche, crème fraîche épaisse, crème épaisse, crème fluide, crème liquide, crème entière, crème liquide entière, crème fluide entière, crème fleurette, crème 30%, crème 35%, crème à fouetter, heavy cream, double cream, whipping cream, cream, sour cream
+creme|crème entière|frais|19410|1||pot=200,brique=200,briquette=200|crème, crème fraîche, crème fraîche épaisse, crème épaisse, crème fluide, crème liquide, crème entière, crème liquide entière, crème fluide entière, crème fleurette, crème 30%, crème 35%, crème à fouetter, heavy cream, double cream, whipping cream, cream, sour cream
 creme_legere|crème légère|frais|19436|1||pot=200,brique=200,briquette=200|crème légère, crème allégée, crème fraîche légère, crème liquide légère, crème fluide légère, crème semi-épaisse légère, crème 15%, crème à cuisson, single cream
 beurre|beurre|frais|16400|0.95||noix=10,noisette=5,plaquette=250|beurre, beurre doux, beurre fondu, beurre mou, beurre pommade, butter, unsalted butter
 beurre_sale|beurre salé|frais|16403|0.95||noix=10,noisette=5,plaquette=250|beurre salé, beurre demi-sel, beurre 1/2 sel, salted butter
@@ -134,7 +134,7 @@ pesto|pesto|sale|11179|1||pot=190|pesto, pesto vert, pesto rouge
 sauce_tomate|sauce tomate|sale|11107|1.03||boite=400,pot=400,brique=500|sauce tomate, tomato sauce, passata
 coulis_tomate|coulis de tomates|sale|20260|1.03||brique=500,boite=400|coulis de tomate, coulis de tomates, purée de tomates, purée de tomate
 concentre_tomate|concentré de tomates|sale|20068|1.1||boite=140,tube=150|concentré de tomate, concentré de tomates, double concentré de tomates, tomato paste, tomato puree
-tomates_pelees|tomates pelées en conserve|sale|20048|1||boite=400|tomates pelées, tomates concassées, pulpe de tomate, pulpe de tomates, tomates en conserve, tomates en boîte, dés de tomates, chopped tomatoes, canned tomatoes
+tomates_pelees|tomates pelées en conserve|sale|20048|1||boite=400|tomates pelées, tomates concassées, pulpe de tomate, pulpe de tomates, tomates en conserve, tomates en boîte, chopped tomatoes, canned tomatoes
 tomates_sechees|tomates séchées|sale|20256|0.6|8||tomates séchées, tomate séchée, tomates confites, sun-dried tomatoes
 bouillon_cube|bouillon cube|sale|11174|0.8|10|cube=10,sachet=10,tablette=10|bouillon cube, cube de bouillon, bouillon de volaille, bouillon de poule, bouillon de poulet, bouillon de légumes, bouillon de bœuf, bouillon, kub or, fond de veau, fond de volaille, fumet de poisson, bouillon en poudre, stock cube
 bouillon_liquide|bouillon (préparé)|sale|25948|1|||bouillon préparé, bouillon chaud, bouillon reconstitué, consommé, consommé de bœuf, chicken stock, vegetable stock, beef stock, chicken broth, stock
@@ -165,7 +165,7 @@ persil|persil|legumes|11014|0.12||bouquet=30,botte=50,brin=2,branche=2|persil, p
 coriandre|coriandre fraîche|legumes|11094|0.12||bouquet=30,botte=30,brin=2,branche=2|coriandre, coriandre fraîche, cilantro, fresh coriander, coriander
 coriandre_graine|coriandre en poudre|sale|11026|0.4|||coriandre en poudre, coriandre moulue, graines de coriandre, ground coriander
 menthe|menthe|legumes|11027|0.12||feuille=0.3,bouquet=30,botte=30,brin=2|menthe, menthe fraîche, mint
-ciboulette|ciboulette|legumes|11003|0.15||bouquet=20,botte=20,brin=0.5|ciboulette, cive, chives
+ciboulette|ciboulette|legumes|11003|0.15||bouquet=20,botte=20,brin=0.5|ciboulette, chives
 aneth|aneth|legumes|11093|0.12||bouquet=20,brin=1|aneth, dill
 estragon|estragon|legumes|11092|0.12||bouquet=20,brin=1,branche=1|estragon, tarragon
 herbes_fraiches|herbes fraîches|legumes|11080|0.12||bouquet=30,botte=30|herbes, herbes fraîches, fines herbes, herbes aromatiques
@@ -180,7 +180,7 @@ pomme_terre|pommes de terre|legumes|4008|0.65|130||pomme de terre, pommes de ter
 patate_douce|patates douces|legumes|4101|0.6|250||patate douce, patates douces, sweet potato, sweet potatoes
 courgette|courgettes|legumes|20020|0.5|200||courgette, courgettes, zucchini
 aubergine|aubergines|legumes|20053|0.4|250||aubergine, aubergines, eggplant
-poivron|poivrons|legumes|20041|0.5|150||poivron, poivrons, poivron rouge, poivron vert, poivron jaune, poivrons rouges, paprika vert, paprikas, bell pepper, red pepper, green pepper
+poivron|poivrons|legumes|20041|0.5|150||poivron, poivrons, poivron rouge, poivron vert, poivron jaune, poivrons rouges, paprika vert, bell pepper, red pepper, green pepper
 concombre|concombre|legumes|20019|0.55|350||concombre, concombres, cucumber
 tomate|tomates|legumes|20047|0.65|120||tomate, tomates, tomate ronde, tomates grappe, tomato, tomatoes
 tomate_cerise|tomates cerises|legumes|20172|0.6|15||tomate cerise, tomates cerises, cherry tomatoes
@@ -337,7 +337,7 @@ cerise|cerises|legumes|13008|0.65|6||cerise, cerises, griottes, cherries
 abricot|abricots|legumes|13000|0.6|45|boite=240|abricot, abricots, oreillons d'abricots, apricots
 peche|pêches|legumes|13043|0.6|140||pêche, pêches, nectarine, nectarines, brugnon, peaches
 prune|prunes|legumes|13100|0.65|35||prune, prunes, mirabelles, quetsches, reine-claude, plums
-raisin|raisin|legumes|13112|0.6|5|grappe=250|raisin, raisin blanc, raisin noir, raisins frais, grains de raisin, grapes
+raisin|raisin frais|legumes|13112|0.6|5|grappe=250|raisin frais, grappe de raisin, raisin blanc, raisin noir, raisins frais, grains de raisin, grapes
 mangue|mangues|legumes|13025|0.65|300||mangue, mangues, mango
 ananas|ananas|legumes|13002|0.65|900|tranche=60,rondelle=40|ananas, pineapple
 ananas_boite|ananas au sirop|sucre|13718|0.9||boite=340,tranche=40,rondelle=40|ananas en boîte, ananas au sirop, ananas en conserve
@@ -364,8 +364,8 @@ eau|eau|boisson|18066|1||verre=200|eau, eau tiède, eau froide, eau chaude, eau 
 pate_amande|pâte d'amandes|sucre|15201|1.1|||pâte d'amandes, pâte d'amande, massepain, marzipan
 beurre_cacao|beurre de cacao|sucre|16030|0.92|||beurre de cacao, mycryo, cocoa butter
 crepe_dentelle|crêpes dentelles|sucre|24370|0.25|5|paquet=100|crêpes dentelles, crêpe dentelle, crêpes dentelle, gavottes, feuilletine, pailleté feuilletine
-praline|praliné|sucre|-|1.1|||praliné, pralin, pâte de praliné, praliné noisette, praliné amande noisette
-pate_pistache|pâte de pistache|sucre|-|1.1|||pâte de pistache, pâte de pistaches, pistachio paste
+praline|praliné|sucre|31016*0.5+15004*0.25+15000*0.25|1.1|||praliné, pralin, pâte de praliné, praliné noisette, praliné amande noisette
+pate_pistache|pâte de pistache|sucre|15044|1.1|||pâte de pistache, pâte de pistaches, pistachio paste
 glucose|sirop de glucose|sucre|-|1.4|||glucose, sirop de glucose, sucre inverti, trimoline
 meringue|meringues|sucre|24520|0.1|15||meringue, meringues
 nougat|nougat|sucre|31033|0.8|||nougat, nougatine

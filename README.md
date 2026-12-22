@@ -5,15 +5,18 @@ Un carnet de recettes pour Android. On lit une recette sur le site de son autric
 
 - **Parts** : ×½, ×2, ou n'importe quel nombre de personnes, même 7. « 1/2 citron » et « 2 feuilles (4 g) » suivent.
 - **Courses** : la liste est rangée par rayon et additionne les recettes entre elles. 3 jaunes et 4 blancs, ça fait 4 œufs à acheter.
+- **Placard** : noter ce qu'il y a à la maison, et voir quelles recettes sont faisables, ce qui manque, ce qu'il faut finir avant que ça se perde.
+- **Semaine** : prévoir les repas, puis faire les courses des sept jours d'un coup, sans racheter ce qui est au placard.
 - **Pas à pas** : une étape par écran en gros caractères, avec les ingrédients de l'étape. L'écran reste allumé.
 - **Minuteurs** : proposés d'après les durées du texte, réglables, plusieurs à la fois. Ils sonnent téléphone verrouillé.
 - **Remplacements** : plus d'œufs ? Des équivalents avec la bonne quantité, et ce que ça change au résultat.
 - **Calories** : une estimation par part, avec le détail et ce qui n'a pas pu être compté.
+- **Équilibre** : la semaine comparée aux repères de Santé publique France et, pour qui le souhaite, des repères selon l'âge, la taille, le poids et l'état de santé.
 - **À ma façon** : tout est modifiable, et la version d'origine reste à portée de doigt.
 
 Pas de compte, pas de serveur, pas de publicité ajoutée. Popote ne se connecte que pour ouvrir les sites de cuisine,
 charger leurs photos et chercher ses mises à jour. Les recettes restent sur le téléphone (et dans sa sauvegarde
-Google, si elle est activée).
+Google, si elle est activée). Les informations de santé, elles, ne quittent jamais le téléphone.
 
 ## Les autrices et les auteurs d'abord
 
@@ -29,6 +32,28 @@ Ces règles font partie de l'appli. Merci de les garder en cas de modification.
 
 Le carnet est un usage privé. Pour un atelier ou une distribution de fiches, demander l'accord de l'autrice ou donner le lien.
 Aucune recette publiée n'est copiée dans ce dépôt : les pages de `tests/` sont inventées.
+
+## Santé : ce que Popote s'interdit
+
+Popote n'est pas un dispositif médical. Dans le doute, elle ne donne pas de chiffre et oriente vers un professionnel.
+Ces règles sont vérifiées par `tests/sante.test.js`. Avant de les assouplir, demander l'avis d'une personne qualifiée.
+
+| Situation | Ce que fait l'appli |
+| --- | --- |
+| Moins de 18 ans, grossesse, allaitement | Aucun calcul de besoin, aucun objectif |
+| Trouble alimentaire, actuel ou passé | Aucune calorie affichée, nulle part ; le numéro d'Anorexie Boulimie Info Écoute |
+| Poids bas (IMC sous 18,5, ou sous 22 dès 70 ans) | Pas d'objectif, conseil d'en parler au médecin |
+| 70 ans et plus, diabète, maladie des reins | Pas d'objectif calculé ; on peut noter le chiffre donné par le médecin |
+| IMC de 25 et plus | Objectif de 5 % (ou 10 % dès 30), au plus 2 kg par mois environ, jamais sous 1 500 kcal par jour ni sous le métabolisme de repos |
+| Perte de 5 % en un mois ou 10 % en six mois | Alerte : voir le médecin |
+
+Les alertes dans les recettes (alcool et grossesse, sel, glucides, gluten) reposent sur le nom des ingrédients : elles peuvent en
+manquer, et l'appli ne dit jamais qu'une recette est « sans danger ». Les allergies ne sont pas gérées, pour ne pas rassurer à tort.
+
+Sources : [HAS, surpoids et obésité](https://www.has-sante.fr/jcms/c_964938/fr), [HAS, dénutrition après 70 ans](https://www.has-sante.fr/jcms/p_3165944/),
+[Manger Bouger](https://www.mangerbouger.fr/l-essentiel/les-recommandations-sur-l-alimentation-l-activite-physique-et-la-sedentarite),
+[Santé.fr, grossesse](https://www.sante.fr/quels-aliments-eviter-et-quelles-precautions-prendre-quand-est-enceinte), équation de Mifflin-St Jeor
+et niveaux d'activité de l'[EFSA](https://www.efsa.europa.eu/en/efsajournal/pub/3005).
 
 ## Mises à jour
 

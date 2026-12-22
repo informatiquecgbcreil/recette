@@ -16,7 +16,7 @@ android {
         minSdk 26
         targetSdk 36
         versionCode numero
-        versionName "1.${numero}"
+        versionName "2.${numero}"
         // Dossier public où l'appli cherche version.json et l'APK de la dernière version.
         buildConfigField 'String', 'ADRESSE_MISES_A_JOUR',
                 '"https://github.com/informatiquecgbcreil/recette/releases/latest/download/"'

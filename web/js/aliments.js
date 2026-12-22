@@ -13,16 +13,18 @@ export const RAYONS = [
   ['autre', 'Autres'],
 ];
 
+export const ALIMENTS_TRIES = [...ALIMENTS].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 export const ALIMENT = Object.fromEntries(ALIMENTS.map((a) => [a.id, a]));
 
 /** Découpe en mots simplifiés, au singulier : « Œufs entiers » → ['oeuf', 'entier']. */
 export function motsCles(texte) {
-  return sansAccents(texte)
+  return sansAccents(texte.replace(/(?<!\p{L})thés?(?!\p{L})/giu, 'thee')) // sinon « thé » et l'anglais « the » se confondent
     .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
     .replace(/[^a-z0-9%]+/g, ' ')
     .trim().split(' ')
     .filter((m) => m && !['de', 'd', 'du', 'des', 'la', 'le', 'les', 'l', 'a', 'au', 'aux', 'en', 'of', 'the'].includes(m))
-    .map((m) => (m.length > 3 && /[sx]$/.test(m) && !/ss$/.test(m) ? m.slice(0, -1) : m));
+    // « pâtes » garde son s : rien à voir avec une pâte à tarte ou une pâte de cacao.
+    .map((m) => (m.length > 3 && m !== 'pates' && /[sx]$/.test(m) && !/ss$/.test(m) ? m.slice(0, -1) : m));
 }
 
 const INDEX = new Map(); // premier mot → [{ mots, aliment }], du plus précis au plus vague
@@ -33,13 +35,14 @@ for (const aliment of ALIMENTS) {
     INDEX.get(mots[0]).push({ mots, aliment });
   }
 }
+INDEX.get('pates').push(...INDEX.get('pate').filter((x) => x.mots.length > 1)); // « 2 pâtes feuilletées »
 for (const liste of INDEX.values()) liste.sort((a, b) => b.mots.length - a.mots.length);
 
 /** Tous les ingrédients cités dans un texte : [{ aliment, position, longueur }] (positions en mots). */
 export function reperer(mots) {
   const trouves = [];
   for (let i = 0; i < mots.length; i++) {
-    const c = (INDEX.get(mots[i]) ?? []).find((x) => x.mots.every((m, k) => mots[i + k] === m));
+    const c = (INDEX.get(mots[i]) ?? []).find((x) => x.mots.every((m, k) => k === 0 || mots[i + k] === m));
     if (c) {
       trouves.push({ aliment: c.aliment, position: i, longueur: c.mots.length });
       i += c.mots.length - 1;
@@ -69,6 +72,19 @@ const NEGLIGEABLES = new Set(['sel', 'poivre', 'eau', 'bicarbonate', 'levure_chi
   'coriandre_graine', 'gingembre_poudre', 'basilic', 'persil', 'coriandre', 'menthe', 'ciboulette', 'aneth', 'estragon', 'herbes_fraiches', 'vanille',
   'vanille_extrait', 'fleur_oranger', 'tabasco', 'nuoc_mam', 'citron_zeste', 'agar', 'feuille_or', 'colorant', 'the', 'cafe']);
 
+/** Comme reconnaitre(), en tenant compte de la mesure : un litre de bouillon n'est pas un litre de bouillon en poudre. */
+function identifier(p) {
+  const aliment = reconnaitre(p.nom);
+  return aliment?.id === 'bouillon_cube' && ['ml', 'cl', 'dl', 'l', 'verre', 'tasse', 'bol', 'louche'].includes(p.unite?.id) ? ALIMENT.bouillon_liquide : aliment;
+}
+
+/** Ce qu'on mange vraiment : ni les coquilles, ni les carapaces. */
+function partComestible(ligne, aliment) {
+  if (['crevette', 'gambas'].includes(aliment?.id)) return /enti[eè]re|carapace|non d[eé]cortiqu/i.test(ligne) ? 0.5 : 1;
+  if (aliment?.id === 'moule') return /d[eé]cortiqu|surgel|bo[iî]te/i.test(ligne) ? 1 : 0.25;
+  return 1;
+}
+
 /** Poids en grammes d'une ligne lue par lire(), ou null si on ne sait pas. */
 export function poids(p, aliment) {
   if (p.qte === null) return null;
@@ -86,20 +102,48 @@ export function poids(p, aliment) {
   return null;
 }
 
+/** Ce qui se fait à la maison avant de resservir dans la même recette. */
+const PREPARATIONS = new Set(['praline', 'pate_brisee', 'pate_sablee', 'pate_feuilletee', 'pate_pizza', 'creme_patissiere', 'compote', 'caramel', 'confiture',
+  'pate_tartiner', 'mayonnaise', 'pesto', 'sauce_tomate', 'coulis_tomate', 'pate_amande', 'pate_pistache', 'meringue', 'brioche', 'nougat']);
+
 /**
- * Estimation pour toute la recette, quantités d'origine.
- * statut de chaque ligne : 'compte', 'negligeable', 'inconnu' (ingrédient non reconnu), 'sans-poids'.
+ * « 120 g de praliné » dans le croustillant, quand la recette a déjà un groupe « Praliné » avec ses noisettes et son sucre :
+ * rien à acheter, et déjà compté. Renvoie l'ensemble des ingrédients dans ce cas.
  */
-export function nutrition(lignes) {
-  const total = { kcal: 0, proteines: 0, glucides: 0, lipides: 0 };
-  const details = lignes.map((ligne) => {
+export function faitsMaison(ingredients) {
+  const groupes = [...new Set(ingredients.map((i) => i.groupe).filter(Boolean))].map((nom) => ({
+    nom, aliment: reconnaitre(nom), mot: motsCles(nom).find((m) => m.length > 3 && m !== 'pour'), taille: ingredients.filter((i) => i.groupe === nom).length,
+  }));
+  return new Set(ingredients.filter((i) => {
+    const nom = lire(i.texte).nom;
+    const aliment = reconnaitre(nom);
+    if (aliment && !PREPARATIONS.has(aliment.id)) return false;
+    return groupes.some((g) => g.nom !== i.groupe && g.taille > 1 && (aliment ? g.aliment === aliment : g.mot && motsCles(nom)[0] === g.mot));
+  }));
+}
+
+/**
+ * Estimation pour toute la recette, quantités d'origine. ingredients : [{ texte, groupe }]
+ * statut de chaque ligne : 'compte', 'negligeable', 'maison' (déjà compté), 'inconnu' (ingrédient non reconnu), 'sans-poids'.
+ */
+export function nutrition(ingredients) {
+  const total = { kcal: 0, proteines: 0, glucides: 0, lipides: 0, sel: 0, grammes: 0 };
+  const maison = faitsMaison(ingredients);
+  const details = ingredients.map((ingredient) => {
+    const ligne = ingredient.texte;
     const p = lire(ligne);
-    const aliment = reconnaitre(p.nom);
-    const grammes = poids(p, aliment);
-    if (aliment && NEGLIGEABLES.has(aliment.id)) return { ligne, aliment, grammes, kcal: 0, statut: 'negligeable' };
+    const aliment = identifier(p);
+    const brut = poids(p, aliment);
+    const grammes = brut === null ? null : brut * partComestible(ligne, aliment);
+    if (maison.has(ingredient)) return { ligne, aliment, grammes, kcal: 0, statut: 'maison' };
+    total.grammes += grammes ?? 0;
+    if (aliment && NEGLIGEABLES.has(aliment.id)) {
+      total.sel += ((aliment.pour100g?.sel ?? 0) * (grammes ?? 0)) / 100;
+      return { ligne, aliment, grammes, kcal: 0, statut: 'negligeable' };
+    }
     if (!aliment?.pour100g) return { ligne, aliment, grammes, kcal: null, statut: 'inconnu' };
     if (grammes === null) return { ligne, aliment, grammes, kcal: null, statut: 'sans-poids' };
-    for (const cle of Object.keys(total)) total[cle] += (aliment.pour100g[cle] * grammes) / 100;
+    for (const cle of Object.keys(aliment.pour100g)) total[cle] += (aliment.pour100g[cle] * grammes) / 100;
     return { ligne, aliment, grammes, kcal: (aliment.pour100g.kcal * grammes) / 100, statut: 'compte' };
   });
   return { total, details, oublies: details.filter((d) => d.statut === 'inconnu' || d.statut === 'sans-poids') };

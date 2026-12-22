@@ -1,15 +1,17 @@
 import { chercherMiseAJour, exporterFichier, charger, enregistrer, importerFichier, ouvrirPage, version } from './pont.js';
 import { annoncer, dialogue, h, icone } from './dom.js';
-import { exporter, poserBrouillon, toutes, trouver } from './carnet.js';
+import { poserBrouillon, toutes, trouver } from './carnet.js';
 import { adresseSure, texteVersRecette } from './extraction.js';
 import { sansAccents } from './ingredients.js';
+import { exporter } from './sauvegarde.js';
+import { aujourdhui, duJour } from './semaine.js';
 
 const SITES_DE_DEPART = [
   { nom: 'Un déjeuner de soleil', url: 'https://www.undejeunerdesoleil.com/' },
   { nom: 'Encore un gâteau', url: 'https://encoreungateau.com/' },
   { nom: 'Il était une fois la pâtisserie', url: 'https://www.iletaitunefoislapatisserie.com/' },
 ];
-const mesSites = () => charger('sites', SITES_DE_DEPART);
+export const mesSites = () => charger('sites', SITES_DE_DEPART);
 
 export function aller(route) {
   location.hash = route;
@@ -43,9 +45,11 @@ export function vueCarnet() {
   };
   remplir();
 
+  const repas = duJour(aujourdhui());
   return h('main', {},
     h('section', { class: 'trouver' },
       h('h1', {}, 'Popote'),
+      repas.length > 0 && h('ul', { class: 'aujourdhui' }, repas.map((r) => h('li', {}, h('a', { href: r.recette ? `#/recette/${r.recette.id}` : '#/semaine' }, h('span', {}, r.moment === 'midi' ? 'Ce midi' : 'Ce soir'), ' ', h('strong', {}, r.recette?.titre ?? r.titre))))),
       h('form', { class: 'adresse', onsubmit: (e) => { e.preventDefault(); ouvrirAdresse(e.target.elements.url.value); } },
         h('label', { for: 'url' }, 'Ouvrir une recette sur internet'),
         h('div', { class: 'cote-a-cote' },
@@ -67,7 +71,7 @@ export function vueCarnet() {
 
     h('footer', { class: 'pied' },
       h('div', { class: 'boutons' },
-        h('button', { onclick: () => exporterFichier(`popote-${new Date().toISOString().slice(0, 10)}.json`, exporter()), disabled: !recettes.length }, 'Sauvegarder mes recettes'),
+        h('button', { onclick: () => exporterFichier(`popote-${new Date().toISOString().slice(0, 10)}.json`, exporter()), disabled: !recettes.length }, 'Sauvegarder mon carnet'),
         h('button', { onclick: importerFichier }, 'Restaurer une sauvegarde')),
       h('p', {}, `Version ${version()}. `, h('button', { class: 'lien', onclick: () => chercherMiseAJour(true) }, 'Chercher une mise à jour')),
       h('p', {}, 'Les recettes restent la création de leurs autrices et auteurs. Ce carnet est à usage privé : pour faire découvrir une recette, partager le lien vers leur site. Calories : Anses, table Ciqual 2020.')));

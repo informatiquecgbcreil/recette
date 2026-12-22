@@ -61,13 +61,13 @@ jobs:
         run: |
           mkdir publication
           cp android/app/build/outputs/apk/release/app-release.apk publication/popote.apk
-          jq -n --argjson numero "$POPOTE_NUMERO" --arg version "1.$POPOTE_NUMERO" \
+          jq -n --argjson numero "$POPOTE_NUMERO" --arg version "2.$POPOTE_NUMERO" \
             --arg sha256 "$(sha256sum publication/popote.apk | cut -d' ' -f1)" \
             --rawfile nouveautes nouveautes.txt \
             '{numero: $numero, version: $version, apk: "popote.apk", sha256: $sha256, nouveautes: ($nouveautes | rtrimstr("\n"))}' \
             > publication/version.json
-          gh release create "v1.$POPOTE_NUMERO" publication/* --target "$GITHUB_SHA" \
-            --title "Popote 1.$POPOTE_NUMERO" --notes-file nouveautes.txt --latest
+          gh release create "v2.$POPOTE_NUMERO" publication/* --target "$GITHUB_SHA" \
+            --title "Popote 2.$POPOTE_NUMERO" --notes-file nouveautes.txt --latest
 
       - name: Effacer la clé
         if: always()

@@ -20,6 +20,9 @@ export function h(balise, props = {}, ...enfants) {
 const TRACES = {
   carnet: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Zm0 13a3 3 0 0 1 3-3h11M9 8h6',
   courses: 'M4 6h2l2 10h10l2-7H7M10 20h.01M17 20h.01',
+  semaine: 'M4 6h16v14H4V6Zm0 4h16M8 3v4M16 3v4M8 14h2M14 14h2',
+  placard: 'M5 3h14v17H5V3Zm0 8h14M12 3v17M9.5 7v1M14.5 7v1M9.5 15v1M14.5 15v1M7 20v2M17 20v2',
+  coeur: 'M12 20S4 15 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15 12 20 12 20Z',
   minuteur: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-12v4l2.5 2M9 2h6',
   retour: 'M15 5l-7 7 7 7',
   suivant: 'M9 5l7 7-7 7',

@@ -1,13 +1,17 @@
-import { nutrition } from './aliments.js';
+import { faitsMaison, nutrition } from './aliments.js';
 import * as carnet from './carnet.js';
-import { ajouterLigne, ajouterRecette, dansLePlacard } from './courses.js';
+import { ajouterLigne, ajouterRecette, dansLePlacard, dejaPrevue } from './courses.js';
 import { annoncer, confirmer, dialogue, h, icone } from './dom.js';
 import { durees, ecrireDuree } from './etapes.js';
+import { alertes, unePart } from './equilibre.js';
 import { equivalentMetrique, lire, mettreAEchelle } from './ingredients.js';
 import { lancer } from './minuteurs.js';
+import { possede } from './placard.js';
 import { ouvrirPage, partager } from './pont.js';
+import { lireProfil, sansChiffres, situation } from './sante.js';
 import { remplacements } from './substitutions.js';
 import { aller, vignette } from './vue-carnet.js';
+import { prevoirRecette } from './vue-semaine.js';
 
 export const facteur = (r) => r.portionsVoulues / r.portions;
 const rafraichir = () => window.dispatchEvent(new Event('rafraichir'));
@@ -84,7 +88,8 @@ export function vueRecette(r) {
 
     h('div', { class: 'boutons actions' },
       h('button', { class: 'principal', disabled: !r.etapes.length, onclick: () => cuisiner(r) }, r.etapeEnCours > 0 ? `Reprendre à l’étape ${r.etapeEnCours}` : 'Cuisiner'),
-      h('button', { disabled: !r.ingredients.length, onclick: () => choisirLesCourses(r) }, icone('courses'), 'Faire les courses')),
+      h('button', { disabled: !r.ingredients.length, onclick: () => choisirLesCourses(r) }, icone('courses'), 'Faire les courses'),
+      !nouvelle && h('button', { onclick: () => prevoirRecette(r) }, icone('semaine'), 'Prévoir')),
 
     h('section', { class: 'ingredients' },
       h('h2', {}, 'Ingrédients'),
@@ -93,6 +98,7 @@ export function vueRecette(r) {
         h('button', { onclick: () => modifierIngredient(r, i) }, texteIngredient(i.texte, r), icone('echange')),
         i.origine && h('small', { class: 'remplace' }, `À la place de : ${mettreAEchelle(i.origine, facteur(r), r)}`))))])),
 
+    pourMaSante(r),
     calories(r),
 
     h('section', { class: 'etapes' },
@@ -205,6 +211,7 @@ function retirer(r, ingredient) {
 // --- Courses ---
 
 function choisirLesCourses(r) {
+  const maison = faitsMaison(r.ingredients);
   dialogue('Qu’est-ce qu’il faut acheter ?', (fermer) => h('form', {
     onsubmit: (e) => {
       e.preventDefault();
@@ -215,33 +222,47 @@ function choisirLesCourses(r) {
       annoncer(`${choisis.length} ingrédients dans les courses`, 'Voir la liste', () => aller('/courses'));
     },
   },
-  h('p', { class: 'aide' }, `Quantités pour ${nombre(r.portionsVoulues)} ${r.unitePortions}. Décocher ce qui est déjà dans le placard.`),
+  h('p', { class: 'aide' }, `Quantités pour ${nombre(r.portionsVoulues)} ${r.unitePortions}. Ce qui est au placard est décoché : vérifier qu’il en reste assez.`),
+  dejaPrevue(r.id) && h('p', { class: 'attention' }, 'Cette recette est déjà dans les courses de la semaine. Les quantités vont s’additionner.'),
   h('ul', { class: 'cases' }, r.ingredients.map((ing, i) => h('li', {}, h('label', {},
-    h('input', { type: 'checkbox', name: `i${i}`, checked: !dansLePlacard(ing.texte) }), texteIngredient(ing.texte, r))))),
+    h('input', { type: 'checkbox', name: `i${i}`, checked: !dansLePlacard(ing.texte) && !possede(ing.texte) && !maison.has(ing) }),
+    h('span', {}, texteIngredient(ing.texte, r), maison.has(ing) ? h('small', {}, 'Préparé dans la recette') : possede(ing.texte) && h('small', {}, 'Au placard')))))),
   h('button', { class: 'principal' }, 'Ajouter aux courses')));
 }
 
 // --- Calories ---
 
+/** Selon ce qui est coché dans « Mon équilibre ». */
+function pourMaSante(r) {
+  const phrases = r.ingredients.length ? alertes(r, lireProfil()?.conditions ?? []) : [];
+  return phrases.length > 0 && h('section', {}, h('h2', {}, 'À savoir pour ma santé'),
+    h('ul', { class: 'savoir' }, phrases.map((t) => h('li', {}, t))),
+    h('p', { class: 'aide' }, 'Popote repère les ingrédients par leur nom et peut en manquer.'));
+}
+
 function calories(r) {
-  if (!r.ingredients.length) return null;
-  const { total, details, oublies } = nutrition(r.ingredients.map((i) => i.texte));
+  if (!r.ingredients.length || sansChiffres()) return null;
+  const { total, details, oublies } = nutrition(r.ingredients);
   if (!total.kcal) return null;
   const part = (n) => n / r.portions; // une part reste une part, quel que soit le nombre de convives
   const grammes = (n) => `${Math.round(part(n))} g`;
-  const unite = { personnes: 'personne', parts: 'part' }[r.unitePortions] ?? r.unitePortions.replace(/s$/, '');
-  const raison = { inconnu: 'non compté', 'sans-poids': 'poids inconnu, non compté', negligeable: 'négligeable' };
+  const s = situation();
+  const jour = s?.cible ?? s?.repere;
+  const poidsPart = Math.round(part(total.grammes) / 5) * 5;
+  const raison = { maison: 'déjà compté', inconnu: 'non compté', 'sans-poids': 'poids inconnu, non compté', negligeable: 'négligeable' };
   return h('section', { class: 'calories' },
     h('h2', {}, 'Calories'),
-    h('p', { class: 'chiffre' }, h('strong', {}, `${Math.round(part(total.kcal) / 5) * 5}`), ` kcal environ par ${unite}`),
+    h('p', { class: 'chiffre' }, h('strong', {}, `${Math.round(part(total.kcal) / 5) * 5}`), ` kcal environ par ${unePart(r)}`),
+    poidsPart > 0 && h('p', {}, `Pour une portion d’environ ${poidsPart} g, pesée avec les ingrédients crus, soit ${Math.round(total.kcal / total.grammes * 10) * 10} kcal pour 100 g.`),
+    jour && h('p', {}, `C’est ${Math.round(part(total.kcal) / jour * 100)} % de ${s.cible ? 'l’objectif' : 'mon repère'} de la journée (${jour.toLocaleString('fr-FR')}\u00a0kcal).`),
     h('dl', { class: 'temps' }, [['Glucides', total.glucides], ['Lipides', total.lipides], ['Protéines', total.proteines]].map(([nom, n]) => h('div', {}, h('dt', {}, nom), h('dd', {}, grammes(n))))),
     r.kcalSite && h('p', {}, `Le site annonce ${r.kcalSite} kcal par part.`),
     oublies.length > 0 && h('p', { class: 'attention' }, `Pas dans le compte : ${oublies.map((d) => lire(d.ligne).nom).join(', ')}.`,
-      oublies.some((d) => d.aliment?.id === 'praline') && ' Si le praliné est fait maison, ses ingrédients sont déjà comptés.'),
+      ' Le vrai chiffre est donc un peu plus haut.'),
     h('details', {}, h('summary', {}, 'Voir le détail'),
       h('table', {}, h('tbody', {}, details.map((d) => h('tr', {},
-        h('td', {}, d.ligne.replace(/\s*\(.*/, ''), d.aliment?.ciqual && d.statut === 'compte' && h('small', {}, d.aliment.ciqual.nom)),
+        h('td', {}, d.ligne.replace(/\s*\(.*/, ''), d.statut === 'maison' ? h('small', {}, 'Préparé dans la recette') : d.aliment && d.statut === 'compte' && h('small', {}, `${d.aliment.nom}, ${Math.round(d.grammes)} g`)),
         h('td', {}, d.statut === 'compte' ? `${Math.round(d.kcal)} kcal` : raison[d.statut]))),
       h('tr', { class: 'total' }, h('td', {}, 'Toute la recette'), h('td', {}, `${Math.round(total.kcal / 10) * 10} kcal`)))),
-      h('p', { class: 'aide' }, 'Estimation à partir des ingrédients crus et de poids moyens. Ce n’est pas un avis médical.')));
+      h('p', { class: 'aide' }, 'Estimation à partir des ingrédients crus et de poids moyens, avec les valeurs de la table Ciqual (Anses). Ce n’est pas un avis médical.')));
 }

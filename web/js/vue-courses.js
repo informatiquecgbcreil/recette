@@ -1,6 +1,7 @@
 import { ajouterLigne, cocher, enTexte, parRayon, retirerCoches, vider } from './courses.js';
 import { annoncer, h, icone } from './dom.js';
 import { nettoyerLigne } from './ingredients.js';
+import { rangerLesCourses } from './placard.js';
 import { partager } from './pont.js';
 
 const rafraichir = () => window.dispatchEvent(new Event('rafraichir'));
@@ -33,6 +34,9 @@ export function vueCourses() {
 
     rayons.length > 0 && h('div', { class: 'boutons' },
       h('button', { onclick: async () => (await partager('Courses', enTexte())) === 'copie' && annoncer('Liste copiée') }, icone('partage'), 'Envoyer la liste'),
-      coches > 0 && h('button', { onclick: () => { retirerCoches(); rafraichir(); } }, `Retirer les ${coches} cochés`),
+      coches > 0 && h('button', {
+        onclick: () => { const n = rangerLesCourses(retirerCoches()); rafraichir(); annoncer(n ? `${n} ${n > 1 ? 'articles rangés' : 'article rangé'} dans le placard` : 'Tout était déjà au placard'); },
+      }, icone('placard'), coches > 1 ? `Ranger les ${coches} cochés au placard` : 'Ranger l’article coché au placard'),
+      coches > 0 && h('button', { onclick: () => { retirerCoches(); rafraichir(); } }, coches > 1 ? 'Juste les retirer' : 'Juste le retirer'),
       h('button', { class: 'danger', onclick: () => { const annuler = vider(); rafraichir(); annoncer('Liste vidée', 'Annuler', () => { annuler(); rafraichir(); }); } }, icone('poubelle'), 'Tout vider')));
 }

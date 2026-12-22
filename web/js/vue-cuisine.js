@@ -1,8 +1,9 @@
 // Mode cuisine : une étape à la fois, en grand, écran allumé.
 import * as carnet from './carnet.js';
-import { dialogue, h, icone } from './dom.js';
+import { annoncer, dialogue, h, icone } from './dom.js';
 import { ingredientsDeLEtape } from './etapes.js';
 import { nouveauMinuteur } from './minuteurs.js';
+import { bilan, retirer } from './placard.js';
 import { garderEcranAllume, ouvrirPage, surAndroid } from './pont.js';
 import { aller } from './vue-carnet.js';
 import { avertissement, boutonsMinuteurs, facteur, parGroupe, texteEtape, texteIngredient } from './vue-recette.js';
@@ -72,9 +73,15 @@ function tousLesIngredients(r) {
 }
 
 function fin(r) {
+  const auPlacard = bilan(r).presents;
   return [
     h('h2', { class: 'bravo' }, 'C’est prêt !'),
     r.source && h('p', {}, `Cette recette est de ${r.autrice || r.site}. Un petit mot sur son site lui fera plaisir.`),
     r.source && h('div', { class: 'boutons' }, h('button', { onclick: () => ouvrirPage(r.source) }, 'Laisser un commentaire', icone('dehors'))),
+    auPlacard.length > 0 && h('section', {}, h('h3', {}, 'Qu’est-ce qui est terminé ?'),
+      h('p', { class: 'aide' }, 'Toucher ce qu’il n’y a plus : ça sort du placard.'),
+      h('div', { class: 'puces' }, auPlacard.map((a) => h('button', {
+        onclick: () => { const annuler = retirer([a.cle]); window.dispatchEvent(new Event('rafraichir')); annoncer(`${a.nom} : plus dans le placard`, 'Annuler', () => { annuler(); window.dispatchEvent(new Event('rafraichir')); }); },
+      }, icone('fermer'), a.nom)))),
   ];
 }

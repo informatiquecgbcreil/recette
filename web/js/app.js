@@ -4,11 +4,15 @@ import { annoncer, h, icone } from './dom.js';
 import { extraireRecette, adresseSure } from './extraction.js';
 import { installerBarre, minuteursEnCours } from './minuteurs.js';
 import { ecouter, emettre, garderEcranAllume, installerMiseAJour, ouvrirPage, prendrePage, pret, surAndroid } from './pont.js';
+import { restaurer } from './sauvegarde.js';
 import { aller, collerTexte, revenir, vueCarnet } from './vue-carnet.js';
 import { vueCourses } from './vue-courses.js';
 import { vueCuisine } from './vue-cuisine.js';
 import { vueEdition } from './vue-edition.js';
+import { vuePlacard } from './vue-placard.js';
 import { vueRecette } from './vue-recette.js';
+import { vueSante } from './vue-sante.js';
+import { vueSemaine } from './vue-semaine.js';
 
 const scene = document.getElementById('scene');
 const onglets = document.getElementById('onglets');
@@ -23,21 +27,25 @@ function afficher() {
     modifier: () => vueEdition(carnet.trouver(id), routeAffichee === `/recette/${id}`),
     cuisine: () => vueCuisine(carnet.trouver(id), parseInt(position, 10) || 0),
     courses: vueCourses,
+    placard: vuePlacard,
+    semaine: vueSemaine,
+    sante: vueSante,
   }[page] ?? vueCarnet;
 
   if (page !== 'cuisine') garderEcranAllume(false);
   // Rafraîchir le même écran ne doit pas refermer les volets ouverts.
-  const ouverts = route === routeAffichee ? [...scene.querySelectorAll('details')].map((d) => d.open) : [];
+  const ouverts = route === routeAffichee ? [...scene.querySelectorAll('details')].map((d) => d.open) : null;
   scene.replaceChildren(vue());
-  [...scene.querySelectorAll('details')].forEach((d, i) => { d.open = Boolean(ouverts[i]); });
+  if (ouverts) [...scene.querySelectorAll('details')].forEach((d, i) => { d.open = Boolean(ouverts[i]); });
   document.body.classList.toggle('en-cuisine', page === 'cuisine');
   if (route !== routeAffichee) window.scrollTo(0, 0);
   routeAffichee = route;
 
   const manque = reste();
-  onglets.replaceChildren(
-    h('a', { href: '#/', 'aria-current': page !== 'courses' ? 'page' : null }, icone('carnet'), 'Carnet'),
-    h('a', { href: '#/courses', 'aria-current': page === 'courses' ? 'page' : null }, icone('courses'), 'Courses', manque > 0 && h('span', { class: 'pastille' }, String(manque))));
+  const rubrique = { courses: 'courses', placard: 'placard', semaine: 'semaine', sante: 'semaine' }[page] ?? 'carnet';
+  onglets.replaceChildren(...[['carnet', 'Carnet'], ['semaine', 'Semaine'], ['courses', 'Courses'], ['placard', 'Placard']].map(([cle, titre]) => h('a', {
+    href: cle === 'carnet' ? '#/' : `#/${cle}`, 'aria-current': cle === rubrique ? 'page' : null,
+  }, icone(cle), titre, cle === 'courses' && manque > 0 && h('span', { class: 'pastille', 'aria-label': `${manque} à acheter` }, String(manque)))));
   proposerMiseAJour();
 }
 
@@ -86,7 +94,7 @@ ecouter('partage', (texte) => {
 
 ecouter('import', (contenu) => {
   try {
-    const n = carnet.restaurer(contenu);
+    const n = restaurer(contenu);
     afficher();
     annoncer(n ? `${n} ${n > 1 ? 'recettes ajoutées' : 'recette ajoutée'} au carnet` : 'Ces recettes étaient déjà toutes dans le carnet.');
   } catch (erreur) {

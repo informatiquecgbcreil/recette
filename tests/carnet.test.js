@@ -4,6 +4,7 @@ import { memoire, page } from './outils.js';
 
 const carnet = await import('../web/js/carnet.js');
 const courses = await import('../web/js/courses.js');
+const sauvegarde = await import('../web/js/sauvegarde.js');
 const { extraireRecette } = await import('../web/js/extraction.js');
 
 function nouvelle(nom = 'wprm') {
@@ -38,7 +39,7 @@ test('mémoire pleine : le brouillon n’est pas perdu', () => {
 
 test('sauvegarde et restauration', () => {
   const r = nouvelle();
-  const fichier = carnet.exporter();
+  const fichier = sauvegarde.exporter();
   assert.equal(carnet.restaurer(fichier), 0, 'déjà dans le carnet');
   carnet.supprimer(r.id);
   assert.equal(carnet.restaurer(fichier), 1);

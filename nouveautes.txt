@@ -1,1 +1,1 @@
-Première version de Popote : importer une recette, adapter les parts, faire les courses, cuisiner pas à pas.
+Le placard dit quoi cuisiner avec ce qu'il y a à la maison. La semaine prévoit les repas et fait les courses d'un coup. Mon équilibre donne des repères de santé. Et le calcul des calories est corrigé : bouillon, tomates, praliné maison.

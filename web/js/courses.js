@@ -1,5 +1,5 @@
 // Liste de courses : additionne les mêmes ingrédients d'une recette à l'autre.
-import { ALIMENT, motsCles, poids, RAYONS, reconnaitre } from './aliments.js';
+import { ALIMENT, faitsMaison, motsCles, poids, RAYONS, reconnaitre } from './aliments.js';
 import { ecrireMesure, lire, mettreAEchelle, UNITE } from './ingredients.js';
 import { charger, enregistrer } from './pont.js';
 
@@ -9,14 +9,56 @@ const garder = () => enregistrer('courses', etat);
 /** Rarement à acheter : décochés d'office quand on ajoute une recette. */
 export const dansLePlacard = (ligne) => ['eau', 'sel', 'poivre'].includes(reconnaitre(lire(ligne).nom)?.id);
 
-/** Remplace dans la liste ce qui venait déjà de cette recette. */
+/** Remplace dans la liste ce qui venait déjà de cette recette (sauf ce qu'a ajouté le planning). */
 export function ajouterRecette(recette, ingredients, facteur) {
-  etat.entrees = etat.entrees.filter((e) => e.recetteId !== recette.id);
+  etat.entrees = etat.entrees.filter((e) => e.recetteId !== recette.id || e.prevu);
   for (const { texte } of ingredients) {
     etat.entrees.push({ ligne: mettreAEchelle(texte, facteur, recette), recetteId: recette.id, recette: recette.titre });
   }
   oublierLesCochesPerdues();
   garder();
+}
+
+// --- Courses du planning : chaque ligne se souvient du repas prévu (prevu) et de la quantité d'origine (base) ---
+
+/** Lignes d'ingrédients de plusieurs repas prévus : [{ id, recette, facteur }] */
+export const lignesPrevues = (repas) => repas.flatMap(({ id, recette, facteur }) => {
+  const maison = faitsMaison(recette.ingredients);
+  return recette.ingredients.filter((i) => !maison.has(i)).map(({ texte }) => ({
+    ligne: mettreAEchelle(texte, facteur, recette), base: texte, francais: recette.francais, recetteId: recette.id, recette: recette.titre, prevu: id,
+  }));
+});
+
+/**
+ * Met ces repas dans la liste. cles : les articles à acheter, tels que donnés par grouper().
+ * Refaire l'opération remplace, sans jamais compter deux fois.
+ */
+export function ajouterPrevus(repas, cles, prevusExistants) {
+  const ids = new Set(repas.map((r) => r.id));
+  const recettes = new Set(repas.map((r) => r.recette.id));
+  etat.entrees = etat.entrees.filter((e) => (e.prevu ? !ids.has(e.prevu) && prevusExistants.has(e.prevu) : !recettes.has(e.recetteId)));
+  etat.entrees.push(...lignesPrevues(repas).filter((e) => cles.has(cleDe(e.ligne))));
+  oublierLesCochesPerdues();
+  garder();
+}
+
+export const dejaPrevue = (recetteId) => etat.entrees.some((e) => e.prevu && e.recetteId === recetteId);
+
+/** Le nombre de parts d'un repas prévu a changé. Renvoie true si la liste a bougé. */
+export function ajusterPrevu(id, facteur) {
+  const lignes = etat.entrees.filter((e) => e.prevu === id);
+  for (const e of lignes) e.ligne = mettreAEchelle(e.base, facteur, e);
+  if (lignes.length) garder();
+  return lignes.length > 0;
+}
+
+/** Repas annulé. Renvoie de quoi le remettre. */
+export function retirerPrevu(id) {
+  const retirees = etat.entrees.filter((e) => e.prevu === id);
+  etat.entrees = etat.entrees.filter((e) => e.prevu !== id);
+  oublierLesCochesPerdues();
+  if (retirees.length) garder();
+  return () => { etat.entrees.push(...retirees); if (retirees.length) garder(); };
 }
 
 export function ajouterLigne(ligne, recette) {
@@ -32,10 +74,13 @@ export function cocher(cle, fait) {
   garder();
 }
 
+/** Retire de la liste ce qui est dans le chariot, et le renvoie. */
 export function retirerCoches() {
+  const achetes = grouper(etat.entrees).filter((a) => etat.faits.includes(a.cle));
   etat.entrees = etat.entrees.filter((e) => !etat.faits.includes(cleDe(e.ligne)));
   etat.faits = [];
   garder();
+  return achetes;
 }
 
 /** Vide tout et renvoie de quoi annuler. */
@@ -50,7 +95,8 @@ export const reste = () => grouper(etat.entrees).filter((a) => !etat.faits.inclu
 
 const OEUFS = new Set(['oeuf', 'oeuf_blanc', 'oeuf_jaune']);
 
-function cleDe(ligne) {
+/** Ce qui fait que deux lignes parlent du même article : « 3 jaunes d’œufs » et « 2 œufs » → oeuf. */
+export function cleDe(ligne) {
   const p = lire(ligne);
   const aliment = reconnaitre(p.nom);
   if (aliment) return OEUFS.has(aliment.id) ? 'oeuf' : aliment.id;

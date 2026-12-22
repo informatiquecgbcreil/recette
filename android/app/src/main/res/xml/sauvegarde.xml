@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Seul le carnet suit l'utilisateur sur un nouveau téléphone, pas les cookies des sites. -->
+<!-- Seul le carnet suit l'utilisateur sur un nouveau téléphone, pas les cookies des sites.
+     Les informations de santé (profil) ne quittent jamais le téléphone. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="file" path="carnet/" />
+        <exclude domain="file" path="carnet/profil.json" />
+        <exclude domain="file" path="carnet/profil.json.new" />
+        <exclude domain="file" path="carnet/profil.json.bak" />
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="carnet/" />
+        <exclude domain="file" path="carnet/profil.json" />
+        <exclude domain="file" path="carnet/profil.json.new" />
+        <exclude domain="file" path="carnet/profil.json.bak" />
     </device-transfer>
 </data-extraction-rules>
