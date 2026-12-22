@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Popote</string>
+    <string name="ajouter">Ajouter à mon carnet</string>
+    <string name="fermer">Fermer</string>
+    <string name="navigateur">Ouvrir dans le navigateur</string>
+    <string name="canal_minuteurs">Minuteurs</string>
+    <string name="minuteur_fini">C’est l’heure !</string>
+    <string name="canal_majs">Mises à jour</string>
+    <string name="maj_faite">Popote est à jour</string>
+    <string name="rouvrir">Toucher pour rouvrir l’appli.</string>
+    <string name="arreter">Arrêter</string>
+    <string name="page_illisible">La page n’est pas encore prête. Réessayer dans un instant.</string>
+</resources>

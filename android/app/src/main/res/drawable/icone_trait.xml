@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version d'une seule couleur, pour les icônes assorties au fond d'écran. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M34,52v16a9,9 0 0 0,9 9H65a9,9 0 0 0,9 -9V52M29,52H79M35,44H73M54,44V41M45,35c0,-4 4,-4 4,-8M60,35c0,-4 4,-4 4,-8" />
+</vector>

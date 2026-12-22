@@ -1,0 +1,16 @@
+# Fabrication
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+node_modules/
+
+# Jamais dans le dépôt : la clé qui signe l'appli
+*.p12
+*.jks
+*.keystore
+mot-de-passe*
+
+# Outils
+__pycache__/
+.idea/

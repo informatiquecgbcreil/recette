@@ -1,0 +1,1 @@
+Première version de Popote : importer une recette, adapter les parts, faire les courses, cuisiner pas à pas.

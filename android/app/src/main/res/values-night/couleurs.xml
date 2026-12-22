@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond">#10172A</color>
+    <color name="feuille">#1A2338</color>
+    <color name="encre">#EEF2FB</color>
+    <color name="bleu">#9DB7FF</color>
+    <color name="sur_bleu">#0E1A3A</color>
+</resources>

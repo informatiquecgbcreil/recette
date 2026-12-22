@@ -1,0 +1,382 @@
+# Référentiel d'ingrédients. Une ligne = un ingrédient. Après modification : python outils/construire_aliments.py
+# id | nom affiché | rayon | code Ciqual (- si aucun) | densité g/ml | poids d'une pièce (g) | poids d'autres unités (g) | mots reconnus
+# Rayons : legumes, viande, frais, sale, sucre, pain, boisson
+farine|farine de blé|sucre|9435|0.6||verre=120|farine, farine de blé, farine de froment, farine T45, farine T55, farine T65, farine fluide, farine blanche, flour, plain flour, all-purpose flour, wheat flour
+farine_complete|farine complète|sucre|9410|0.6|||farine complète, farine T110, farine T150, farine semi-complète, whole wheat flour, wholemeal flour
+farine_levure|farine avec levure|sucre|9435|0.6|||farine à gâteau, farine avec levure, farine à levure incorporée, self-raising flour, self raising flour
+farine_sarrasin|farine de sarrasin|sucre|9540|0.6|||farine de sarrasin, farine de blé noir, sarrasin, blé noir, buckwheat flour
+farine_mais|farine de maïs|sucre|9545|0.6|||farine de maïs, corn flour
+farine_riz|farine de riz|sucre|9520|0.6|||farine de riz, rice flour
+farine_chataigne|farine de châtaigne|sucre|9570|0.6|||farine de châtaigne
+farine_pois_chiche|farine de pois chiche|sucre|9580|0.55|||farine de pois chiche, chickpea flour, gram flour
+farine_seigle|farine de seigle|sucre|9532|0.6|||farine de seigle, rye flour
+maizena|fécule de maïs (Maïzena)|sucre|9510|0.55|||maïzena, fécule de maïs, amidon de maïs, fleur de maïs, cornflour, cornstarch
+fecule|fécule de pomme de terre|sucre|4090|0.65|||fécule, fécule de pomme de terre, amidon, potato starch
+levure_chimique|levure chimique|sucre|11046|0.9||sachet=11|levure chimique, poudre à lever, poudre levante, levure, levure alsacienne, poudre à pâte, baking powder
+levure_boulanger|levure de boulanger|sucre|11010|0.8||cube=42,sachet=8|levure de boulanger, levure boulangère, levure fraîche, levure fraîche de boulanger, fresh yeast
+levure_seche|levure de boulanger sèche|sucre|11045|0.7||sachet=8|levure de boulanger sèche, levure de boulanger déshydratée, levure boulangère sèche, levure sèche, levure de boulangerie sèche, levure instantanée, yeast, dried yeast, active dry yeast, instant yeast
+bicarbonate|bicarbonate de soude|sucre|11507|1||sachet=10|bicarbonate, bicarbonate de soude, bicarbonate alimentaire, baking soda, bicarbonate of soda
+sucre|sucre|sucre|31016|0.85|5|morceau=5,verre=170|sucre, sucre en poudre, sucre blanc, sucre semoule, sucre cristal, sucre en morceaux, sucre fin, sugar, caster sugar, granulated sugar, white sugar
+sucre_glace|sucre glace|sucre|31016|0.55|||sucre glace, sucre impalpable, icing sugar, powdered sugar, confectioners sugar
+sucre_roux|sucre roux|sucre|31017|0.85|||sucre roux, sucre brun, sucre de canne, cassonade, vergeoise, sucre muscovado, muscovado, rapadura, sucre complet, brown sugar, light brown sugar, dark brown sugar, demerara sugar
+sucre_vanille|sucre vanillé|sucre|31044|0.85||sachet=7.5|sucre vanillé, vanilla sugar
+miel|miel|sucre|31008|1.4|||miel, honey
+sirop_erable|sirop d'érable|sucre|31034|1.32|||sirop d'érable, maple syrup
+sirop_agave|sirop d'agave|sucre|31089|1.35|||sirop d'agave, agave
+caramel|caramel liquide|sucre|31046|1.35|||caramel, caramel liquide, nappage caramel
+chocolat_noir|chocolat noir|sucre|31085|0.65||carre=6,tablette=200|chocolat, chocolat noir, chocolat pâtissier, chocolat dessert, chocolat à dessert, pépites de chocolat, chocolat à cuire, chocolat corsé, chocolat de couverture, chocolat noir de couverture, couverture, guanaja, caraïbe, dark chocolate, chocolate chips, chocolate, plain chocolate
+chocolat_lait|chocolat au lait|sucre|31004|0.65||carre=6,tablette=100|chocolat au lait, chocolat de couverture au lait, chocolat lacté, jivara, milk chocolate
+chocolat_blanc|chocolat blanc|sucre|31010|0.65||carre=6,tablette=100|chocolat blanc, chocolat de couverture ivoire, chocolat ivoire, couverture ivoire, ivoire, white chocolate
+cacao|cacao en poudre|sucre|18100|0.45|||cacao, cacao en poudre, cacao amer, cacao non sucré, poudre de cacao, cocoa, cocoa powder
+pate_tartiner|pâte à tartiner|sucre|31032|1.2|||pâte à tartiner, nutella
+confiture|confiture|sucre|31024|1.3|||confiture, confiture de fraises, confiture d'abricots, confiture de framboises, gelée de groseille, marmelade, jam
+confiture_lait|confiture de lait|sucre|31040|1.3|||confiture de lait, dulce de leche
+creme_marrons|crème de marrons|sucre|15013|1.25|||crème de marrons, crème de marron
+compote|compote de pommes|sucre|13038|1.05|100|pot=100|compote, compote de pommes, compote de pomme, purée de pommes, applesauce
+vanille|vanille|sucre|11057|0.5|3|gousse=3|vanille, gousse de vanille, vanille en poudre, vanilla pod, vanilla bean
+vanille_extrait|extrait de vanille|sucre|11065|0.9|||extrait de vanille, vanille liquide, arôme vanille, vanilla extract, vanilla essence
+fleur_oranger|eau de fleur d'oranger|sucre|-|1|||eau de fleur d'oranger, fleur d'oranger, eau de fleurs d'oranger
+gelatine|gélatine|sucre|11007|0.7|2|feuille=2,sachet=7|gélatine, gelatin, gelatine
+flocons_avoine|flocons d'avoine|sucre|9311|0.4|||flocons d'avoine, avoine, porridge, oats, rolled oats, porridge oats
+cereales|pétales de maïs|sucre|32014|0.12|||corn flakes, cornflakes, pétales de maïs
+speculoos|spéculoos|sucre|24009|0.4|8||spéculoos, speculoos, speculos
+petit_beurre|petits-beurre|sucre|24015|0.4|8||petit-beurre, petit beurre, biscuits petit beurre, biscuits secs, digestive biscuits
+biscuit_cuillere|biscuits à la cuillère|sucre|24430|0.2|8||biscuits à la cuillère, biscuit cuillère, boudoirs, boudoir, ladyfingers
+pain_epices|pain d'épices|sucre|23200|0.4|30|tranche=30|pain d'épices, pain d'épice
+raisins_secs|raisins secs|sucre|13046|0.65|||raisins secs, raisin sec, raisins de corinthe, raisins blonds, sultanas, raisins
+pruneaux|pruneaux|sucre|13042|0.65|9||pruneaux, pruneau, prunes
+abricots_secs|abricots secs|sucre|13001|0.6|8||abricots secs, abricot sec, dried apricots
+dattes|dattes|sucre|13011|0.65|8||dattes, datte, medjool, dates
+figues_seches|figues séchées|sucre|13013|0.6|20||figues sèches, figue séchée, figue sèche
+noix|noix|sucre|15005|0.45|5|cerneau=2.5|noix, cerneaux de noix, noix de grenoble, walnuts, walnut
+noisettes|noisettes|sucre|15004|0.55|1.5||noisettes, noisette, poudre de noisettes, noisettes en poudre, hazelnuts
+amandes|amandes|sucre|15000|0.6|1.2||amandes, amande, amandes effilées, amandes entières, amandes concassées, almonds, flaked almonds
+poudre_amande|poudre d'amandes|sucre|15041|0.45|||poudre d'amandes, amandes en poudre, amande en poudre, poudre d'amande, ground almonds, almond flour
+noix_cajou|noix de cajou|sucre|15054|0.55|1.5||noix de cajou, cajou, cashews, cashew nuts
+noix_pecan|noix de pécan|sucre|15026|0.45|2||noix de pécan, pécan, pecans, pecan
+noix_coco|noix de coco râpée|sucre|15007|0.35|||noix de coco, noix de coco râpée, coco râpée, coco râpé, desiccated coconut, shredded coconut
+pistaches|pistaches|sucre|15044|0.55|0.7||pistaches, pistache, pistachios
+cacahuetes|cacahuètes|sale|15001|0.6|1||cacahuètes, cacahuète, arachides, arachide, peanuts
+beurre_cacahuete|beurre de cacahuète|sucre|15202|1.05|||beurre de cacahuète, beurre de cacahuètes, pâte d'arachide, peanut butter
+pignons|pignons de pin|sale|15025|0.6|||pignons, pignon, pignons de pin, pine nuts
+sesame|graines de sésame|sale|15010|0.6|||sésame, graines de sésame, sesame seeds
+tournesol_graines|graines de tournesol|sale|15011|0.55|||graines de tournesol, sunflower seeds
+lin|graines de lin|sale|15034|0.65|||graines de lin, lin, flaxseed
+chia|graines de chia|sale|15047|0.65|||graines de chia, chia, chia seeds
+tahin|tahin (purée de sésame)|sale|15203|1.05|||tahin, tahini, purée de sésame, crème de sésame
+cafe|café|boisson|18073|1||tasse=100|café, café fort, expresso, espresso, coffee
+cafe_poudre|café en poudre|boisson|18005|0.25|||café soluble, café en poudre, café moulu, café lyophilisé, instant coffee
+the|thé|boisson|18020|1|||thé, thé vert, thé noir, tea
+oeuf|œufs|frais|22000|1.03|55||œuf, œufs, œuf entier, œufs entiers, egg, eggs
+oeuf_blanc|blancs d'œufs|frais|22001|1.03|33||blanc d'œuf, blancs d'œufs, blanc d'œufs, blancs d'œuf, egg white, egg whites
+oeuf_jaune|jaunes d'œufs|frais|22002|1.03|18||jaune d'œuf, jaunes d'œufs, jaune d'œufs, jaunes d'œuf, egg yolk, egg yolks
+lait|lait|frais|19041|1.03||verre=200,brique=1000|lait, lait demi-écrémé, lait tiède, lait chaud, milk, semi-skimmed milk
+lait_entier|lait entier|frais|19023|1.03||brique=1000|lait entier, lait cru, whole milk
+lait_ecreme|lait écrémé|frais|19050|1.03||brique=1000|lait écrémé, skimmed milk
+lait_ribot|lait ribot|frais|19801|1.03|||lait ribot, lait fermenté, lait ben, babeurre, buttermilk
+lait_concentre_sucre|lait concentré sucré|sucre|19027|1.3||boite=397,tube=170|lait concentré sucré, lait concentré, sweetened condensed milk, condensed milk
+lait_concentre|lait concentré non sucré|sucre|19026|1.07||boite=410|lait concentré non sucré, evaporated milk
+lait_poudre|lait en poudre|sucre|19021|0.45|||lait en poudre, poudre de lait
+lait_coco|lait de coco|sale|18041|0.98||brique=200,boite=400|lait de coco, crème de coco, coconut milk, coconut cream
+lait_soja|boisson au soja|frais|18900|1.03||brique=1000|lait de soja, boisson au soja, boisson soja, soy milk
+lait_amande|boisson à l'amande|frais|18107|1.02||brique=1000|lait d'amande, lait d'amandes, boisson à l'amande, boisson amande, almond milk
+lait_avoine|boisson à l'avoine|frais|18905|1.03||brique=1000|lait d'avoine, boisson à l'avoine, boisson avoine, lait végétal, boisson végétale, oat milk
+creme|crème fraîche|frais|19410|1||pot=200,brique=200,briquette=200|crème, crème fraîche, crème fraîche épaisse, crème épaisse, crème fluide, crème liquide, crème entière, crème liquide entière, crème fluide entière, crème fleurette, crème 30%, crème 35%, crème à fouetter, heavy cream, double cream, whipping cream, cream, sour cream
+creme_legere|crème légère|frais|19436|1||pot=200,brique=200,briquette=200|crème légère, crème allégée, crème fraîche légère, crème liquide légère, crème fluide légère, crème semi-épaisse légère, crème 15%, crème à cuisson, single cream
+beurre|beurre|frais|16400|0.95||noix=10,noisette=5,plaquette=250|beurre, beurre doux, beurre fondu, beurre mou, beurre pommade, butter, unsalted butter
+beurre_sale|beurre salé|frais|16403|0.95||noix=10,noisette=5,plaquette=250|beurre salé, beurre demi-sel, beurre 1/2 sel, salted butter
+margarine|margarine|frais|16615|0.95||noix=10|margarine, margarine végétale
+yaourt|yaourt nature|frais|19593|1.03|125|pot=125|yaourt, yaourts, yaourt nature, yogourt, yoghurt, yogurt, natural yogurt
+yaourt_grec|yaourt à la grecque|frais|19860|1.03|150|pot=150|yaourt grec, yaourt à la grecque, yaourts grecs, greek yogurt, greek yoghurt
+fromage_blanc|fromage blanc|frais|19646|1.03||pot=100|fromage blanc, faisselle, fromage frais battu, skyr, quark
+petit_suisse|petits-suisses|frais|19666|1.03|60||petit-suisse, petits-suisses, petit suisse, petits suisses
+mascarpone|mascarpone|frais|19584|1||pot=250|mascarpone
+ricotta|ricotta|frais|19585|1||pot=250|ricotta, brousse
+mozzarella|mozzarella|frais|19590|0.45|125|boule=125|mozzarella, mozzarelle, bufala, burrata
+feta|feta|frais|12066|0.6|200||feta
+parmesan|parmesan|frais|12120|0.4|||parmesan, parmesan râpé, grana padano, parmigiano, pecorino, parmesan cheese
+fromage_rape|fromage râpé|frais|12118|0.4||sachet=200|fromage râpé, gruyère râpé, emmental râpé, râpé, fromage, cheese
+emmental|emmental|frais|12115|0.45||tranche=20|emmental, emmenthal
+gruyere|gruyère|frais|12114|0.45|||gruyère
+comte|comté|frais|12110|0.45|||comté, beaufort
+cheddar|cheddar|frais|12726|0.45||tranche=20|cheddar, cheddar cheese
+chevre|fromage de chèvre|frais|12812|0.6||buche=180,rondelle=15,crottin=60|chèvre, fromage de chèvre, bûche de chèvre, crottin de chèvre, goat cheese
+chevre_frais|chèvre frais|frais|12800|0.9|||chèvre frais, fromage de chèvre frais
+fromage_frais|fromage frais à tartiner|frais|19530|1||pot=150|fromage frais, fromage à tartiner, fromage frais à tartiner, st môret, saint-môret, philadelphia, boursin, kiri, cream cheese
+fromage_fondu|fromage fondu|frais|12300|0.9|18|portion=18,tranche=18|fromage fondu, vache qui rit, fromage à burger
+camembert|camembert|frais|12001|0.9|250||camembert
+brie|brie|frais|12020|0.9|||brie
+roquefort|roquefort|frais|12500|0.6|||roquefort, bleu, fromage bleu, bleu d'auvergne, gorgonzola, fourme d'ambert, blue cheese
+reblochon|reblochon|frais|12045|0.9|450||reblochon, fromage à tartiflette
+raclette|fromage à raclette|frais|12749|0.6||tranche=30|raclette, fromage à raclette
+cantal|cantal|frais|12722|0.45|||cantal, salers, tomme
+munster|munster|frais|12039|0.9|||munster, maroilles
+huile_olive|huile d'olive|sale|17270|0.92||filet=8,trait=5|huile d'olive, huile olive, olive oil, extra virgin olive oil
+huile_tournesol|huile de tournesol|sale|17440|0.92||filet=8,trait=5|huile de tournesol, huile de friture, huile de pépins de raisin, sunflower oil
+huile_colza|huile de colza|sale|17130|0.92||filet=8,trait=5|huile de colza, canola oil, rapeseed oil
+huile_arachide|huile d'arachide|sale|17040|0.92||filet=8|huile d'arachide, peanut oil
+huile_sesame|huile de sésame|sale|17400|0.92||filet=5|huile de sésame, sesame oil
+huile_noix|huile de noix|sale|17220|0.92||filet=8|huile de noix
+huile_coco|huile de coco|sale|16040|0.92|||huile de coco, coconut oil
+huile|huile|sale|17001|0.92||filet=8,trait=5|huile, huile végétale, huile neutre, vegetable oil, oil
+graisse_canard|graisse de canard|sale|16550|0.92|||graisse de canard, graisse d'oie
+saindoux|saindoux|frais|16520|0.92|||saindoux, graisse de lard, graisse de porc, lard fat, shortening
+vinaigre|vinaigre|sale|11018|1.01||filet=8,trait=5|vinaigre, vinaigre blanc, vinaigre de vin, vinaigre de riz, vinaigre de xérès, vinaigre de cidre, vinegar, cider vinegar, white wine vinegar
+vinaigre_balsamique|vinaigre balsamique|sale|11091|1.06||filet=8,trait=5|vinaigre balsamique, balsamique, balsamic vinegar
+moutarde|moutarde|sale|11013|1.05|||moutarde, moutarde de dijon, moutarde à l'ancienne, mustard, dijon mustard
+mayonnaise|mayonnaise|sale|11054|0.95|||mayonnaise, mayo
+ketchup|ketchup|sale|11008|1.15|||ketchup
+sauce_soja|sauce soja|sale|11104|1.15|||sauce soja, sauce de soja, soja salé, soy sauce, tamari
+nuoc_mam|nuoc-mâm|sale|-|1.15|||nuoc-mâm, nuoc mam, sauce poisson, sauce de poisson, fish sauce
+tabasco|sauce piquante|sale|-|1|||tabasco, sauce piquante, sriracha, sauce worcestershire, worcestershire sauce, sauce worcester
+harissa|harissa|sale|11112|1.05|||harissa, pâte de piment
+pesto|pesto|sale|11179|1||pot=190|pesto, pesto vert, pesto rouge
+sauce_tomate|sauce tomate|sale|11107|1.03||boite=400,pot=400,brique=500|sauce tomate, tomato sauce, passata
+coulis_tomate|coulis de tomates|sale|20260|1.03||brique=500,boite=400|coulis de tomate, coulis de tomates, purée de tomates, purée de tomate
+concentre_tomate|concentré de tomates|sale|20068|1.1||boite=140,tube=150|concentré de tomate, concentré de tomates, double concentré de tomates, tomato paste, tomato puree
+tomates_pelees|tomates pelées en conserve|sale|20048|1||boite=400|tomates pelées, tomates concassées, pulpe de tomate, pulpe de tomates, tomates en conserve, tomates en boîte, dés de tomates, chopped tomatoes, canned tomatoes
+tomates_sechees|tomates séchées|sale|20256|0.6|8||tomates séchées, tomate séchée, tomates confites, sun-dried tomatoes
+bouillon_cube|bouillon cube|sale|11174|0.8|10|cube=10,sachet=10,tablette=10|bouillon cube, cube de bouillon, bouillon de volaille, bouillon de poule, bouillon de poulet, bouillon de légumes, bouillon de bœuf, bouillon, kub or, fond de veau, fond de volaille, fumet de poisson, bouillon en poudre, stock cube
+bouillon_liquide|bouillon (préparé)|sale|25948|1|||bouillon préparé, bouillon chaud, bouillon reconstitué, consommé, consommé de bœuf, chicken stock, vegetable stock, beef stock, chicken broth, stock
+miso|miso|sale|20916|1.1|||miso
+sel|sel|sale|11017|1.2||pincee=0.4|sel, sel fin, gros sel, fleur de sel, salt, sea salt, sel et poivre, sel poivre, sel de guérande
+poivre|poivre|sale|11015|0.5||pincee=0.3,tour=0.2|poivre, poivre noir, poivre du moulin, poivre blanc, black pepper, ground black pepper
+cannelle|cannelle|sale|11025|0.5|3|baton=3|cannelle, cannelle en poudre, bâton de cannelle, cinnamon
+cumin|cumin|sale|11042|0.45|||cumin, cumin en poudre, graines de cumin, ground cumin
+curry|curry|sale|11005|0.45|||curry, curry en poudre, garam masala, colombo, curry powder
+paprika|paprika|sale|11049|0.45|||paprika en poudre, paprika, paprika fumé, paprika doux, smoked paprika
+curcuma|curcuma|sale|11089|0.5|||curcuma, turmeric
+gingembre_poudre|gingembre en poudre|sale|11006|0.4|||gingembre en poudre, gingembre moulu, ground ginger
+gingembre|gingembre frais|legumes|11074|0.5|30|morceau=15|gingembre, gingembre frais, fresh ginger, ginger
+muscade|noix de muscade|sale|11048|0.5|5||muscade, noix de muscade, noix muscade, nutmeg
+safran|safran|sale|11039|0.3||dosette=0.1|safran, saffron
+clou_girofle|clous de girofle|sale|11052|0.4|0.1||clou de girofle, clous de girofle, girofle, cloves
+quatre_epices|quatre-épices|sale|11056|0.45|||quatre-épices, 4 épices, quatre épices, ras el hanout, mélange d'épices, épices, épices à pain d'épices, mixed spice
+piment|piment|legumes|20151|0.4|8||piment, piment rouge, piment vert, piment frais, piment oiseau, chilli, chili, red chilli
+piment_poudre|piment en poudre|sale|11088|0.4|||piment en poudre, piment d'espelette, piment de cayenne, poivre de cayenne, cayenne, chili powder, cayenne pepper
+herbes_provence|herbes de Provence|sale|11060|0.15|||herbes de provence, herbes séchées, herbes italiennes, mixed herbs, italian seasoning
+thym|thym|legumes|11070|0.2|1|brin=1,branche=1|thym, serpolet, thyme
+laurier|laurier|sale|11053|0.1|0.3|feuille=0.3|laurier, feuille de laurier, bay leaf, bay leaves
+bouquet_garni|bouquet garni|sale|-|0.2|5||bouquet garni
+romarin|romarin|legumes|11068|0.2|2|brin=2,branche=2|romarin, rosemary
+origan|origan|sale|11035|0.15|||origan, marjolaine, oregano
+basilic|basilic|legumes|11033|0.12||feuille=0.5,bouquet=30,botte=30,brin=2|basilic, basil, fresh basil
+persil|persil|legumes|11014|0.12||bouquet=30,botte=50,brin=2,branche=2|persil, persil plat, persil frisé, persil haché, persillade, parsley
+coriandre|coriandre fraîche|legumes|11094|0.12||bouquet=30,botte=30,brin=2,branche=2|coriandre, coriandre fraîche, cilantro, fresh coriander, coriander
+coriandre_graine|coriandre en poudre|sale|11026|0.4|||coriandre en poudre, coriandre moulue, graines de coriandre, ground coriander
+menthe|menthe|legumes|11027|0.12||feuille=0.3,bouquet=30,botte=30,brin=2|menthe, menthe fraîche, mint
+ciboulette|ciboulette|legumes|11003|0.15||bouquet=20,botte=20,brin=0.5|ciboulette, cive, chives
+aneth|aneth|legumes|11093|0.12||bouquet=20,brin=1|aneth, dill
+estragon|estragon|legumes|11092|0.12||bouquet=20,brin=1,branche=1|estragon, tarragon
+herbes_fraiches|herbes fraîches|legumes|11080|0.12||bouquet=30,botte=30|herbes, herbes fraîches, fines herbes, herbes aromatiques
+ail|ail|legumes|11000|0.6|5|gousse=5,tete=50|ail, gousse d'ail, gousses d'ail, ail en poudre, garlic, garlic clove
+oignon|oignons|legumes|20034|0.6|100||oignon, oignons, oignon jaune, oignon blanc, onion, onions
+oignon_rouge|oignons rouges|legumes|20238|0.6|100||oignon rouge, oignons rouges, red onion
+oignon_nouveau|oignons nouveaux|legumes|11003|0.5|15|botte=150|oignon nouveau, oignons nouveaux, cébette, cébettes, cive, ciboule, oignon frais, oignons frais, spring onions, scallions
+echalote|échalotes|legumes|20097|0.6|25||échalote, échalotes, shallot, shallots
+poireau|poireaux|legumes|20039|0.4|150|blanc=100|poireau, poireaux, blanc de poireau, blancs de poireaux, leek, leeks
+carotte|carottes|legumes|20009|0.55|100||carotte, carottes, carrot, carrots
+pomme_terre|pommes de terre|legumes|4008|0.65|130||pomme de terre, pommes de terre, patate, patates, grenaille, rattes, charlotte, potato, potatoes
+patate_douce|patates douces|legumes|4101|0.6|250||patate douce, patates douces, sweet potato, sweet potatoes
+courgette|courgettes|legumes|20020|0.5|200||courgette, courgettes, zucchini
+aubergine|aubergines|legumes|20053|0.4|250||aubergine, aubergines, eggplant
+poivron|poivrons|legumes|20041|0.5|150||poivron, poivrons, poivron rouge, poivron vert, poivron jaune, poivrons rouges, paprika vert, paprikas, bell pepper, red pepper, green pepper
+concombre|concombre|legumes|20019|0.55|350||concombre, concombres, cucumber
+tomate|tomates|legumes|20047|0.65|120||tomate, tomates, tomate ronde, tomates grappe, tomato, tomatoes
+tomate_cerise|tomates cerises|legumes|20172|0.6|15||tomate cerise, tomates cerises, cherry tomatoes
+champignon|champignons de Paris|legumes|20056|0.35|15|barquette=250,boite=230|champignon, champignons, champignons de paris, champignon de paris, mushrooms
+cepe|cèpes|legumes|20160|0.35|50||cèpe, cèpes
+girolle|girolles|legumes|20103|0.35|10||girolle, girolles, chanterelles
+epinard|épinards|legumes|20059|0.15||sachet=250,poignee=30,botte=300|épinard, épinards, pousses d'épinards, épinards frais, spinach
+chou_fleur|chou-fleur|legumes|20016|0.4|800|bouquet=20|chou-fleur, choux-fleurs, cauliflower
+brocoli|brocolis|legumes|20057|0.35|400|bouquet=20,tete=400|brocoli, brocolis, broccoli
+chou_blanc|chou blanc|legumes|20116|0.35|1000|feuille=30|chou, chou blanc, cabbage
+chou_vert|chou vert|legumes|20069|0.3|1000|feuille=30|chou vert, chou frisé, chou pointu, kale, chou kale
+chou_rouge|chou rouge|legumes|20014|0.35|1000||chou rouge
+chou_bruxelles|choux de Bruxelles|legumes|20058|0.5|15||choux de bruxelles, chou de bruxelles, brussels sprouts
+chou_chinois|chou chinois|legumes|20167|0.3|700||chou chinois, pak choï, pak choi, bok choy
+haricot_vert|haricots verts|legumes|20061|0.5||boite=440,poignee=80|haricots verts, haricot vert, haricots plats, green beans
+petit_pois|petits pois|legumes|20072|0.65||boite=280|petits pois, petit pois, pois frais, peas
+pois_gourmand|pois gourmands|legumes|20061|0.4|||pois gourmands, pois mange-tout
+celeri|céleri branche|legumes|20023|0.5|60|branche=60,cote=60,tige=60|céleri, céleri branche, branche de céleri, celery
+celeri_rave|céleri-rave|legumes|20055|0.6|600||céleri-rave, céleri rave
+navet|navets|legumes|20064|0.6|120||navet, navets, turnip
+panais|panais|legumes|20181|0.6|150||panais, parsnip
+topinambour|topinambours|legumes|20196|0.6|60||topinambour, topinambours
+potiron|potiron|legumes|20044|0.5|2500|tranche=300|potiron, citrouille, pumpkin
+courge|courge|legumes|20139|0.5|1200||courge, potimarron, courge musquée
+butternut|courge butternut|legumes|20138|0.55|1000||butternut, courge butternut, doubeurre
+betterave|betteraves cuites|legumes|20003|0.6|150||betterave, betteraves, betterave cuite, beetroot
+radis|radis|legumes|20045|0.6|10|botte=200|radis, radis rose, radish
+salade|salade verte|legumes|20031|0.15|250|feuille=10,poignee=25,sachet=150|salade, salade verte, laitue, batavia, feuille de chêne, mâche, mesclun, sucrine, romaine, iceberg, lettuce
+roquette|roquette|legumes|20217|0.1||poignee=20,sachet=100|roquette, rocket, arugula
+endive|endives|legumes|20026|0.4|150||endive, endives, chicon, chicons
+fenouil|fenouil|legumes|20028|0.4|250|bulbe=250|fenouil, fennel
+artichaut|artichauts|legumes|20052|0.5|120|fond=60,coeur=30|artichaut, artichauts, cœurs d'artichauts, fonds d'artichauts, artichoke
+asperge|asperges|legumes|20073|0.5|30|botte=500|asperge, asperges, asparagus
+avocat|avocats|legumes|13004|0.6|150||avocat, avocats, avocado
+mais|maïs doux|sale|20066|0.65||boite=285|maïs, maïs doux, maïs en boîte, sweetcorn, corn
+gombo|gombos|legumes|58103|0.5|12||gombo, gombos, okra
+manioc|manioc|legumes|54031|0.6|400||manioc, cassava
+igname|igname|legumes|53502|0.6|||igname, ignames, yam
+plantain|bananes plantains|legumes|53100|0.6|200||banane plantain, bananes plantains, plantain, plantains, alloco
+blette|blettes|legumes|20004|0.3||botte=700|blette, blettes, bette, bettes, chard
+oseille|oseille|legumes|20111|0.15||botte=100|oseille
+cresson|cresson|legumes|20022|0.1||botte=150|cresson, watercress
+pousses_soja|pousses de soja|legumes|20183|0.3||barquette=250|pousses de soja, germes de soja, soja frais, bean sprouts
+olive_noire|olives noires|sale|13186|0.65|4|boite=150|olives noires, olive noire, olives, black olives
+olive_verte|olives vertes|sale|13033|0.65|4|boite=150|olives vertes, olive verte, green olives
+cornichon|cornichons|sale|11004|0.6|10||cornichon, cornichons, gherkins
+capre|câpres|sale|11040|0.6|0.5||câpres, câpre, capers
+lentille|lentilles|sale|20504|0.8||boite=265|lentilles, lentille, lentilles vertes, lentilles blondes, lentils
+lentille_corail|lentilles corail|sale|20535|0.8|||lentilles corail, red lentils
+pois_chiche|pois chiches (en boîte)|sale|20532|0.7||boite=265,bocal=400|pois chiches, pois chiche, chickpeas
+pois_chiche_sec|pois chiches secs|sale|20516|0.8|||pois chiches secs, pois chiche sec, dried chickpeas
+haricot_rouge|haricots rouges (en boîte)|sale|20524|0.7||boite=250,bocal=400|haricots rouges, haricot rouge, haricots noirs, kidney beans, black beans
+haricot_blanc|haricots blancs|sale|20511|0.7||boite=250,bocal=400|haricots blancs, haricot blanc, cocos, haricots coco, mogettes, haricots cuits, white beans, cannellini beans
+haricot_blanc_sec|haricots blancs secs|sale|20501|0.8|||haricots blancs secs, haricots secs, haricots tarbais, lingots
+flageolet|flageolets|sale|20508|0.7||boite=265|flageolets, flageolet
+pois_casse|pois cassés|sale|20515|0.8|||pois cassés, pois cassé, split peas
+feve|fèves|legumes|20517|0.6|||fèves, fève, broad beans
+riz|riz|sale|9100|0.85||verre=170,sachet=125|riz, riz blanc, riz long, riz rond, riz arborio, riz à risotto, riz carnaroli, rice, arborio rice
+riz_basmati|riz basmati|sale|9119|0.85||verre=170,sachet=125|riz basmati, riz thaï, basmati, basmati rice, jasmine rice
+riz_complet|riz complet|sale|9102|0.85|||riz complet, riz brun, brown rice
+pates|pâtes|sale|9810|0.4||paquet=500|pâtes, pâte sèche, spaghetti, spaghettis, tagliatelles, tagliatelle, penne, macaroni, macaronis, coquillettes, fusilli, farfalle, linguine, rigatoni, lasagnes, feuilles de lasagne, torsades, torti, pasta, capellini, orecchiette
+pates_fraiches|pâtes fraîches|frais|9815|0.4|||pâtes fraîches, tagliatelles fraîches, fresh pasta
+gnocchi|gnocchis|frais|26264|0.6|||gnocchi, gnocchis
+nouilles|nouilles chinoises|sale|9821|0.4||nid=50,paquet=250|nouilles, nouilles chinoises, nouilles aux œufs, noodles, egg noodles
+vermicelle_riz|vermicelles de riz|sale|9900|0.4||paquet=250|vermicelles de riz, vermicelle de riz, nouilles de riz, rice noodles
+vermicelle|vermicelles|sale|9810|0.6|||vermicelle, vermicelles
+semoule|semoule|sale|9610|0.75||verre=150|semoule, semoule fine, semoule de blé, semoule moyenne, couscous, graine de couscous, semolina
+boulgour|boulgour|sale|9690|0.8|||boulgour, boulghour, pilpil, bulgur
+quinoa|quinoa|sale|9340|0.75|||quinoa
+polenta|polenta|sale|9614|0.75|||polenta, semoule de maïs, cornmeal
+pain|pain|pain|7012|0.3|400|tranche=30|pain, pain de campagne, pain rassis, pain dur, mie de pain, croûtons, bread
+baguette|baguette|pain|7001|0.25|250|tranche=10|baguette, baguettes
+pain_mie|pain de mie|pain|7200|0.25|28|tranche=28|pain de mie, toast, toasts, white bread
+pain_burger|pains à burger|pain|7259|0.25|55||pain à burger, pains à burger, pain burger, pain hamburger, buns, bun, burger buns
+pain_pita|pains pita|pain|7180|0.3|70||pita, pain pita, pains pita, pain libanais
+brioche|brioche|pain|7741|0.25|300|tranche=35|brioche
+tortilla|tortillas de blé|pain|7815|0.4|50||tortilla, tortillas, wraps, wrap, galette de blé
+chapelure|chapelure|sale|7500|0.4|||chapelure, panko, breadcrumbs
+biscotte|biscottes|pain|7300|0.3|10||biscotte, biscottes
+pate_feuilletee|pâte feuilletée|frais|23424|1|230|rouleau=230|pâte feuilletée, puff pastry
+pate_brisee|pâte brisée|frais|23410|1|230|rouleau=230|pâte brisée, pâte à tarte, shortcrust pastry
+pate_sablee|pâte sablée|frais|23440|1|230|rouleau=230|pâte sablée, pâte sucrée
+pate_pizza|pâte à pizza|frais|37001|1|260|rouleau=260,boule=260|pâte à pizza, pâte à pain, pizza dough
+brick|feuilles de brick|frais|23430|0.3|17|feuille=17|brick, feuille de brick, feuilles de brick, feuille de filo, pâte filo, filo
+tofu|tofu|frais|20904|1|125|bloc=125|tofu, tofu nature, tofu ferme
+tofu_soyeux|tofu soyeux|frais|20906|1|||tofu soyeux, silken tofu
+tofu_fume|tofu fumé|frais|20912|1|125||tofu fumé
+seitan|seitan|frais|25598|1|||seitan
+boeuf_hache|bœuf haché|viande|6254|1|100||bœuf haché, viande hachée, viande hachée de bœuf, steak haché, steaks hachés, haché de bœuf, viande de bœuf hachée, ground beef, minced beef, beef mince
+boeuf_mijoter|bœuf à mijoter|viande|6231|1|||bœuf à bourguignon, bœuf bourguignon, bœuf à braiser, paleron, gîte, macreuse, joue de bœuf, pot-au-feu, bœuf à mijoter, jarret de bœuf, stewing beef
+boeuf|bœuf|viande|6201|1|150|tranche=100|bœuf, viande de bœuf, steak, steaks, rumsteck, bavette, faux-filet, bifteck, biftecks, filet de bœuf, rosbif, beef
+entrecote|entrecôte|viande|6103|1|250||entrecôte, côte de bœuf, entrecôtes, ribeye
+veau|veau|viande|6550|1|||veau, viande de veau, rôti de veau, blanquette de veau, blanquette, épaule de veau, veal
+veau_escalope|escalopes de veau|viande|6550|1|120||escalope de veau, escalopes de veau, paupiette, paupiettes
+porc|porc|viande|28300|1|||porc, rôti de porc, viande de porc, épaule de porc, pork
+porc_cote|côtes de porc|viande|28100|1|150||côte de porc, côtes de porc, pork chops
+porc_filet_mignon|filet mignon de porc|viande|28204|1|500||filet mignon, filet mignon de porc, filets mignons, pork tenderloin
+porc_echine|échine de porc|viande|28302|1|||échine de porc, échine, travers de porc
+lardons|lardons fumés|viande|28720|0.6||barquette=200,paquet=200,sachet=200|lardons, lardons fumés, lard, lard fumé, allumettes de lardons, allumettes de bacon, poitrine fumée, pancetta, streaky bacon
+lardons_nature|lardons nature|viande|28501|0.6||barquette=200,paquet=200|lardons nature, lard frais, poitrine demi-sel, poitrine de porc
+bacon|bacon|viande|28727|0.6|10|tranche=10|bacon
+jambon|jambon blanc|viande|28900|0.6|45|tranche=45|jambon, jambon blanc, jambon cuit, dés de jambon, allumettes de jambon, jambon de paris, ham
+jambon_cru|jambon cru|viande|28800|0.6|20|tranche=20|jambon cru, jambon sec, jambon de bayonne, jambon de parme, jambon serrano, prosciutto
+jambon_dinde|blanc de dinde (jambon de dinde)|viande|28964|0.6|40|tranche=40|jambon de dinde, blanc de dinde, jambon de volaille, jambon halal
+saucisse|saucisses|viande|30110|1|125||saucisse, saucisses, saucisse de toulouse, saucisses de toulouse, sausages
+saucisse_fumee|saucisses de Strasbourg|viande|30742|1|35||knack, knacks, saucisse de strasbourg, saucisses de strasbourg, saucisse de francfort, saucisse fumée, saucisse de morteau, saucisse de montbéliard
+chipolata|chipolatas|viande|30115|1|60||chipolata, chipolatas
+merguez|merguez|viande|30150|1|55||merguez
+chorizo|chorizo|viande|30315|0.6|200|tranche=5,rondelle=5|chorizo
+chair_saucisse|chair à saucisse|viande|30050|1|||chair à saucisse, farce, sausage meat
+poulet|poulet|viande|36016|1|1300||poulet, poulet entier, poulet fermier, morceaux de poulet, chicken
+poulet_filet|blancs de poulet|viande|36017|1|150|filet=150|blanc de poulet, blancs de poulet, filet de poulet, filets de poulet, escalope de poulet, escalopes de poulet, aiguillettes de poulet, escalopes de volaille, chicken breast, chicken breasts
+poulet_cuisse|cuisses de poulet|viande|36002|1|200|cuisse=200|cuisse de poulet, cuisses de poulet, haut de cuisse de poulet, hauts de cuisses de poulet, pilon de poulet, pilons de poulet, chicken thighs, chicken legs
+dinde|escalopes de dinde|viande|36304|1|130|filet=130|dinde, escalope de dinde, escalopes de dinde, filet de dinde, sauté de dinde, turkey
+canard|magret de canard|viande|36206|1|350||canard, magret, magret de canard, magrets de canard, duck breast
+canard_confit|confit de canard|viande|8110|1|200||confit de canard, cuisse de canard confite, cuisses de canard confites, canard confit
+agneau|agneau|viande|21504|1|||agneau, épaule d'agneau, viande d'agneau, mouton, collier d'agneau, lamb
+agneau_gigot|gigot d'agneau|viande|21502|1|1800||gigot, gigot d'agneau, souris d'agneau
+lapin|lapin|viande|34001|1|1200||lapin, râble de lapin, cuisses de lapin, rabbit
+foie_volaille|foies de volaille|viande|40108|1|30||foies de volaille, foie de volaille, foies de poulet
+saumon|saumon|viande|26036|1|130|pave=130,filet=130|saumon, pavé de saumon, pavés de saumon, filet de saumon, salmon, salmon fillets
+saumon_fume|saumon fumé|viande|26037|1|35|tranche=35|saumon fumé, truite fumée, smoked salmon
+cabillaud|cabillaud|viande|26043|1|130|pave=130,filet=130,dos=150|cabillaud, dos de cabillaud, morue, filet de cabillaud, cod
+poisson_blanc|poisson blanc|viande|26129|1|130|pave=130,filet=130,dos=150|poisson, poisson blanc, colin, lieu, lieu noir, lieu jaune, merlu, merlan, filets de poisson, sole, julienne, eglefin, haddock, bar, daurade, dorade, limande, white fish
+thon_boite|thon en boîte|sale|26039|0.7|112|boite=112|thon, thon au naturel, thon en boîte, miettes de thon, thon en conserve, tuna
+thon_frais|thon frais|viande|26053|1|150|pave=150|thon frais, steak de thon, thon rouge, pavé de thon
+sardine|sardines à l'huile|sale|26034|0.8|25|boite=95|sardine, sardines, sardines à l'huile
+anchois|anchois|sale|26000|0.8|4|filet=4,boite=30|anchois, filets d'anchois, anchovies
+truite|truite|viande|27008|1|200|filet=130|truite, truites, trout
+crevette|crevettes|viande|10007|0.6|10||crevette, crevettes, crevettes roses, crevettes cuites, crevettes décortiquées, shrimp, prawns
+gambas|gambas crues|viande|10021|0.6|25||gambas, crevettes crues, king prawns
+moule|moules|viande|10014|0.3|||moules, moule, mussels
+saint_jacques|noix de Saint-Jacques|viande|10045|0.9|25||saint-jacques, noix de saint-jacques, coquilles saint-jacques, pétoncles, scallops
+calamar|calamars|viande|10001|0.8|||calamar, calamars, encornet, encornets, seiche, poulpe, squid
+surimi|surimi|viande|26046|0.7|16|baton=16|surimi, bâtonnet de surimi, bâtonnets de surimi
+pomme|pommes|legumes|13050|0.5|150||pomme, pommes, pomme golden, pommes golden, apple, apples
+poire|poires|legumes|13037|0.6|150||poire, poires, pear, pears
+banane|bananes|legumes|13005|0.6|120||banane, bananes, banana, bananas
+orange|oranges|legumes|13034|0.6|160|zeste=3|orange, oranges, zeste d'orange
+orange_jus|jus d'orange|boisson|2070|1.04|||jus d'orange, orange juice
+citron|citrons|legumes|13009|0.6|100|zeste=3,rondelle=8,quartier=20|citron, citrons, citron jaune, lemon, lemons, lemon wedges
+citron_zeste|zeste de citron|legumes|13125|0.4|3||zeste de citron, zestes de citron, zeste d'un citron, lemon zest
+citron_jus|jus de citron|legumes|2007|1.03|45|filet=5,trait=5|jus de citron, jus d'un citron, jus d'un demi-citron, jus de citron jaune, jus de citron vert, jus de citrons, lemon juice, lime juice
+citron_vert|citrons verts|legumes|13067|0.6|65|zeste=2|citron vert, citrons verts, lime, limes
+clementine|clémentines|legumes|13024|0.6|70||clémentine, clémentines, mandarine, mandarines
+fraise|fraises|legumes|13014|0.6|15|barquette=250|fraise, fraises, strawberries
+framboise|framboises|legumes|13015|0.5|4|barquette=125|framboise, framboises, raspberries
+myrtille|myrtilles|legumes|13028|0.6|1.5|barquette=125|myrtille, myrtilles, blueberries
+fruits_rouges|fruits rouges|legumes|13997|0.55|||fruits rouges, fruits des bois
+mure|mûres|legumes|13029|0.55|4|barquette=125|mûre, mûres, blackberries
+groseille|groseilles|legumes|13019|0.55||barquette=125|groseille, groseilles
+cassis|cassis|legumes|13007|0.55|||cassis
+cerise|cerises|legumes|13008|0.65|6||cerise, cerises, griottes, cherries
+abricot|abricots|legumes|13000|0.6|45|boite=240|abricot, abricots, oreillons d'abricots, apricots
+peche|pêches|legumes|13043|0.6|140||pêche, pêches, nectarine, nectarines, brugnon, peaches
+prune|prunes|legumes|13100|0.65|35||prune, prunes, mirabelles, quetsches, reine-claude, plums
+raisin|raisin|legumes|13112|0.6|5|grappe=250|raisin, raisin blanc, raisin noir, raisins frais, grains de raisin, grapes
+mangue|mangues|legumes|13025|0.65|300||mangue, mangues, mango
+ananas|ananas|legumes|13002|0.65|900|tranche=60,rondelle=40|ananas, pineapple
+ananas_boite|ananas au sirop|sucre|13718|0.9||boite=340,tranche=40,rondelle=40|ananas en boîte, ananas au sirop, ananas en conserve
+poire_sirop|poires au sirop|sucre|13734|0.9|80|boite=460|poires au sirop, poire au sirop, poires en conserve
+kiwi|kiwis|legumes|13021|0.65|80||kiwi, kiwis
+melon|melon|legumes|13026|0.6|600||melon, melons
+pasteque|pastèque|legumes|13036|0.6|2500|tranche=300|pastèque, watermelon
+rhubarbe|rhubarbe|legumes|13047|0.5|80|tige=80|rhubarbe, rhubarb
+figue|figues|legumes|13012|0.6|50||figue, figues, figs
+grenade|grenade|legumes|13018|0.6|180||grenade, grenades, pomegranate
+litchi|litchis|legumes|13023|0.6|12||litchi, litchis
+papaye|papaye|legumes|13035|0.6|400||papaye
+chataigne|châtaignes|sale|15039|0.6|10|bocal=400,boite=400|châtaigne, châtaignes, marrons, marron, chestnuts
+vin_blanc|vin blanc|boisson|5215|0.99||verre=125,bouteille=750|vin blanc, vin blanc sec, white wine
+vin_rouge|vin rouge|boisson|5214|0.99||verre=125,bouteille=750|vin rouge, vin, red wine
+biere|bière|boisson|5000|1.01||bouteille=330,canette=330|bière, bière brune, bière blonde, beer
+cidre|cidre|boisson|5006|1.01||bouteille=750|cidre, cidre brut, cider
+rhum|rhum|boisson|1004|0.95||bouchon=8|rhum, rhum brun, rum
+cognac|cognac|boisson|1023|0.95||bouchon=8|cognac, armagnac, calvados, eau-de-vie, brandy
+whisky|whisky|boisson|1005|0.95||bouchon=8|whisky, whiskey, bourbon
+liqueur|liqueur|boisson|1003|1.05||bouchon=8|liqueur, cointreau, grand marnier, amaretto, kirsch, limoncello, triple sec
+marsala|marsala ou porto|boisson|1015|1.02|||marsala, porto, madère, xérès, sherry
+eau|eau|boisson|18066|1||verre=200|eau, eau tiède, eau froide, eau chaude, eau bouillante, eau gazeuse, glaçons, glaçon, water, cold water, boiling water
+pate_amande|pâte d'amandes|sucre|15201|1.1|||pâte d'amandes, pâte d'amande, massepain, marzipan
+beurre_cacao|beurre de cacao|sucre|16030|0.92|||beurre de cacao, mycryo, cocoa butter
+crepe_dentelle|crêpes dentelles|sucre|24370|0.25|5|paquet=100|crêpes dentelles, crêpe dentelle, crêpes dentelle, gavottes, feuilletine, pailleté feuilletine
+praline|praliné|sucre|-|1.1|||praliné, pralin, pâte de praliné, praliné noisette, praliné amande noisette
+pate_pistache|pâte de pistache|sucre|-|1.1|||pâte de pistache, pâte de pistaches, pistachio paste
+glucose|sirop de glucose|sucre|-|1.4|||glucose, sirop de glucose, sucre inverti, trimoline
+meringue|meringues|sucre|24520|0.1|15||meringue, meringues
+nougat|nougat|sucre|31033|0.8|||nougat, nougatine
+creme_patissiere|crème pâtissière|frais|39710|1.05|||crème pâtissière
+epeautre|petit épeautre|sale|9001|0.8|||épeautre, petit épeautre, grand épeautre, spelt
+farine_epeautre|farine d'épeautre|sucre|9480|0.6|||farine d'épeautre, farine de petit épeautre, spelt flour
+pamplemousse|pamplemousse|legumes|13040|0.6|250||pamplemousse, pamplemousses, pomelo, pomelos, grapefruit
+agar|agar-agar|sucre|-|0.5||sachet=2|agar-agar, agar agar, agar
+feuille_or|feuille d'or|sucre|-|1|||feuille d'or, feuilles d'or, feuille alimentaire dorée
+truffe|truffe|legumes|20106|0.5|20||truffe, truffes, truffe noire
+marron_glace|marrons glacés|sucre|31023|0.8|20||marrons glacés, marron glacé
+fruits_confits|fruits confits|sucre|-|0.7|||fruits confits, écorces d'orange confites, orange confite, oranges confites, angélique
+colorant|colorant alimentaire|sucre|-|1|||colorant, colorant alimentaire
+brebis|fromage de brebis|frais|12747|0.45|||fromage de brebis, brebis, ossau-iraty, tomme de brebis, manchego

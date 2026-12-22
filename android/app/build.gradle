@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// La publication automatique fournit ces valeurs ; en local, on fabrique une version d'essai.
+def numero = (System.getenv('POPOTE_NUMERO') ?: '1').toInteger()
+def cle = System.getenv('POPOTE_CLE')
+
+android {
+    namespace 'fr.popote.carnet'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'fr.popote.carnet'
+        minSdk 26
+        targetSdk 36
+        versionCode numero
+        versionName "1.${numero}"
+        // Dossier public où l'appli cherche version.json et l'APK de la dernière version.
+        buildConfigField 'String', 'ADRESSE_MISES_A_JOUR',
+                '"https://github.com/informatiquecgbcreil/recette/releases/latest/download/"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Les écrans de l'appli sont dans web/, à la racine du projet.
+    sourceSets.main.assets.srcDirs = ['../../web']
+
+    signingConfigs {
+        if (cle) {
+            publication {
+                storeFile file(cle)
+                storePassword System.getenv('POPOTE_MOT_DE_PASSE')
+                keyAlias 'popote'
+                keyPassword System.getenv('POPOTE_MOT_DE_PASSE')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.essai'
+        }
+        release {
+            minifyEnabled false
+            if (cle) signingConfig signingConfigs.publication
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
