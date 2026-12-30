@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import './outils.js';
+import { memoire } from './outils.js';
 
 const sante = await import('../web/js/sante.js');
 const { alertes, bilanSemaine, profilDuRepas } = await import('../web/js/equilibre.js');
@@ -26,6 +26,52 @@ test('objectif : doux, plafonné, jamais sous 1500 kcal', () => {
     assert.ok(s.cible >= 1500 && s.repere - s.cible <= 550, `${s.repere} → ${s.cible}`);
     assert.ok(s.parMois > 0 && s.parMois <= 2.2, `${s.parMois} kg par mois`);
   }
+});
+
+test('rester au même poids et en perdre : deux chiffres différents, selon la personne', () => {
+  // 10 × 95 + 6,25 × 178 − 5 × 45 + 5 = 1842,5 ; × 1,4 = 2580, moins 15 % = 2193
+  const lui = lire(personne(45, 95, 178, { sexe: 'homme', activite: 'calme' }));
+  assert.deepEqual([lui.repere, lui.pourPerdre.cible, lui.cible], [2600, 2200, null]);
+  // 10 × 80 + 6,25 × 165 − 5 × 43 − 161 = 1455 ; × 1,4 = 2037, moins 15 % = 1732
+  const elle = lire(personne(43, 80, 165, { activite: 'calme' }));
+  assert.deepEqual([elle.repere, elle.pourPerdre.cible], [2050, 1750]);
+  assert.deepEqual(elle.selonActivite.map((x) => x.stable), [2050, 2350, 2600]);
+  assert.equal(lire(personne(40, 60, 165)).pourPerdre, null, 'poids normal : rien à perdre');
+  assert.equal(lire(personne(69, 62, 150, { activite: 'calme' })).pourPerdre, null, 'besoin déjà trop bas');
+});
+
+test('plusieurs personnes sur un téléphone, chacune avec sa fiche', () => {
+  sante.ajouterPersonne({ ...personne(45, 95, 178, { sexe: 'homme', prenom: 'Sam' }) });
+  sante.choisirObjectif(5);
+  sante.ajouterPersonne({ ...personne(43, 80, 165, { conditions: ['coeur'] }) });
+  assert.deepEqual(sante.personnes(), [{ nom: 'Sam', actif: false }, { nom: 'Personne 2', actif: true }]);
+  assert.equal(sante.situation().cible, null, 'l’objectif de l’un ne passe pas à l’autre');
+  sante.choisirPersonne(0);
+  assert.equal(sante.lireProfil().objectif.vise, 90.5);
+  assert.deepEqual(sante.conditionsDuFoyer(), ['coeur'], 'le plat est partagé');
+
+  sante.ajouterPersonne(personne(30, 60, 165, { conditions: ['alimentaire'] }));
+  sante.choisirPersonne(0);
+  assert.equal(sante.sansChiffres(), true);
+  const s = sante.situation();
+  assert.deepEqual([s.repere, s.cible, s.pourPerdre, s.selonActivite.length], [null, null, null, 0], 'plus aucun chiffre sur ce téléphone');
+  assert.doesNotMatch(s.conseils.join(' '), /alimentaire|kcal|Perdre/);
+  sante.choisirPersonne(2);
+  const annuler = sante.effacerProfil();
+  assert.equal(sante.sansChiffres(), false);
+  sante.ajouterPersonne(personne(20, 60, 165, { prenom: 'Lou' }));
+  annuler();
+  assert.deepEqual(sante.personnes().map((p) => p.nom), ['Sam', 'Personne 2', 'Personne 3', 'Lou'], 'annuler ne perd pas la fiche ajoutée entre-temps');
+  while (sante.lireProfil()) sante.effacerProfil();
+});
+
+test('la fiche enregistrée par une ancienne version est reprise', async () => {
+  memoire.set('profil', JSON.stringify(personne(45, 95, 178, { sexe: 'homme' })));
+  const relu = await import('../web/js/sante.js?ancienne');
+  assert.equal(relu.lireProfil().taille, 178);
+  relu.peser(94);
+  assert.equal(JSON.parse(memoire.get('profil')).personnes.length, 1);
+  memoire.delete('profil');
 });
 
 test('objectif refusé quand il serait dangereux', () => {
