@@ -164,6 +164,10 @@ main > section > h2 { margin-bottom: .6rem; }
 .lancer { background: var(--safran); border-color: var(--safran); color: var(--sur-safran); }
 .lancer small { color: inherit; }
 .calories { display: grid; gap: .7rem; }
+.calories.cible { background: var(--feuille); border: 2px solid var(--bleu); border-radius: 1rem; padding: 1rem; }
+th { text-align: left; font-size: .9rem; padding: .3rem 0; }
+th + th { text-align: right; }
+.sante details p + p { margin-top: .6rem; }
 .chiffre strong { font-size: 2rem; font-weight: 750; }
 details { border: 1px solid var(--trait); border-radius: .7rem; padding: 0 1rem; }
 details[open] { padding-bottom: 1rem; }

@@ -46,7 +46,12 @@ Ces règles sont vérifiées par `tests/sante.test.js`. Avant de les assouplir, 
 | Poids bas (IMC sous 18,5, ou sous 22 dès 70 ans) | Pas d'objectif, conseil d'en parler au médecin |
 | 70 ans et plus, diabète, maladie des reins | Pas d'objectif calculé ; on peut noter le chiffre donné par le médecin |
 | IMC de 25 et plus | Objectif de 5 % (ou 10 % dès 30), au plus 2 kg par mois environ, jamais sous 1 500 kcal par jour ni sous le métabolisme de repos |
+| Peu de marge (besoin déjà proche de 1 500 kcal) | Pas d'objectif, conseil de bouger et d'en parler au médecin |
 | Perte de 5 % en un mois ou 10 % en six mois | Alerte : voir le médecin |
+
+L'écran sépare toujours le chiffre pour rester au même poids et celui pour en perdre, et rappelle sur quoi porte le calcul.
+Plusieurs personnes peuvent avoir leur fiche sur le même téléphone. Les alertes dans les recettes tiennent compte de toutes, et si l'une
+d'elles a eu un trouble alimentaire, plus aucune calorie ne s'affiche sur ce téléphone.
 
 Les alertes dans les recettes (alcool et grossesse, sel, glucides, gluten) reposent sur le nom des ingrédients : elles peuvent en
 manquer, et l'appli ne dit jamais qu'une recette est « sans danger ». Les allergies ne sont pas gérées, pour ne pas rassurer à tort.

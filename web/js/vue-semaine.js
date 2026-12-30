@@ -6,7 +6,7 @@ import { bilanSemaine, pourCombler, profilDuRepas } from './equilibre.js';
 import { sansAccents } from './ingredients.js';
 import * as placard from './placard.js';
 import { partager } from './pont.js';
-import { lireProfil, sansChiffres, situation } from './sante.js';
+import { lireProfil, personnes, sansChiffres, situation } from './sante.js';
 import * as semaine from './semaine.js';
 import { aller } from './vue-carnet.js';
 import { resume } from './vue-placard.js';
@@ -47,7 +47,7 @@ function unJour(jour) {
           r.recette ? h('small', {}, `${nombre(r.portions)} ${r.recette.unitePortions}`) : r.recetteId && h('small', {}, 'Cette recette n’est plus dans le carnet'))))),
         h('button', { class: 'rond', 'aria-label': `Ajouter un repas, ${semaine.jourLong(jour)}, ${titre.toLowerCase()}`, onclick: () => ajouterRepas(jour, moment) }, icone('plus')));
     }),
-    kcal > 0 && h('p', { class: 'aide' }, `Environ ${enKcal(kcal)} prévues par personne, sur ${enKcal(s.cible ?? s.repere)} dans la journée.`));
+    kcal > 0 && h('p', { class: 'aide' }, `Environ ${enKcal(kcal)} prévues par personne, sur ${enKcal(s.cible ?? s.repere)} dans la journée${personnes().length > 1 ? ` pour ${personnes().find((p) => p.actif).nom}` : ''}.`));
 }
 
 const enKcal = (n) => `${(Math.round(n / 10) * 10).toLocaleString('fr-FR')} kcal`;

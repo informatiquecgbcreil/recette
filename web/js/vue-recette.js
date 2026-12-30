@@ -8,7 +8,7 @@ import { equivalentMetrique, lire, mettreAEchelle } from './ingredients.js';
 import { lancer } from './minuteurs.js';
 import { possede } from './placard.js';
 import { ouvrirPage, partager } from './pont.js';
-import { lireProfil, sansChiffres, situation } from './sante.js';
+import { conditionsDuFoyer, personnes, sansChiffres, situation } from './sante.js';
 import { remplacements } from './substitutions.js';
 import { aller, vignette } from './vue-carnet.js';
 import { prevoirRecette } from './vue-semaine.js';
@@ -232,10 +232,10 @@ function choisirLesCourses(r) {
 
 // --- Calories ---
 
-/** Selon ce qui est coché dans l'onglet « Santé ». */
+/** Selon ce qui est coché dans l'onglet « Santé », pour toutes les personnes enregistrées. */
 function pourMaSante(r) {
-  const phrases = r.ingredients.length ? alertes(r, lireProfil()?.conditions ?? []) : [];
-  return phrases.length > 0 && h('section', {}, h('h2', {}, 'À savoir pour ma santé'),
+  const phrases = r.ingredients.length ? alertes(r, conditionsDuFoyer()) : [];
+  return phrases.length > 0 && h('section', {}, h('h2', {}, 'À savoir pour la santé'),
     h('ul', { class: 'savoir' }, phrases.map((t) => h('li', {}, t))),
     h('p', { class: 'aide' }, 'Popote repère les ingrédients par leur nom et peut en manquer.'));
 }
@@ -248,13 +248,14 @@ function calories(r) {
   const grammes = (n) => `${Math.round(part(n))} g`;
   const s = situation();
   const jour = s?.cible ?? s?.repere;
+  const pour = personnes().length > 1 && personnes().find((p) => p.actif).nom;
   const poidsPart = Math.round(part(total.grammes) / 5) * 5;
   const raison = { maison: 'déjà compté', inconnu: 'non compté', 'sans-poids': 'poids inconnu, non compté', negligeable: 'négligeable' };
   return h('section', { class: 'calories' },
     h('h2', {}, 'Calories'),
     h('p', { class: 'chiffre' }, h('strong', {}, `${Math.round(part(total.kcal) / 5) * 5}`), ` kcal environ par ${unePart(r)}`),
     poidsPart > 0 && h('p', {}, `Pour une portion d’environ ${poidsPart} g, pesée avec les ingrédients crus, soit ${Math.round(total.kcal / total.grammes * 10) * 10} kcal pour 100 g.`),
-    jour && h('p', {}, `C’est ${Math.round(part(total.kcal) / jour * 100)} % de ${s.cible ? 'l’objectif' : 'mon repère'} de la journée (${jour.toLocaleString('fr-FR')}\u00a0kcal).`),
+    jour && h('p', {}, `C’est ${Math.round(part(total.kcal) / jour * 100)} % de ${s.cible ? 'l’objectif de' : 'ce qu’il faut dans'} la journée${pour ? ` pour ${pour}` : ''} (${jour.toLocaleString('fr-FR')}\u00a0kcal).`),
     h('dl', { class: 'temps' }, [['Glucides', total.glucides], ['Lipides', total.lipides], ['Protéines', total.proteines]].map(([nom, n]) => h('div', {}, h('dt', {}, nom), h('dd', {}, grammes(n))))),
     r.kcalSite && h('p', {}, `Le site annonce ${r.kcalSite} kcal par part.`),
     oublies.length > 0 && h('p', { class: 'attention' }, `Pas dans le compte : ${oublies.map((d) => lire(d.ligne).nom).join(', ')}.`,

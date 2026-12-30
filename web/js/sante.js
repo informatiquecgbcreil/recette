@@ -21,36 +21,54 @@ const KCAL_PAR_KG = 7700;
 const PLANCHER = 1500; // en dessous, un suivi médical est nécessaire
 const ECART_MAX = 500; // soit environ 2 kg par mois, le maximum du rythme conseillé par la HAS
 
-// { annee, sexe: 'femme' | 'homme' | null, taille (cm), activite, conditions: [], pesees: [{ jour, kg }], objectif: { depart, vise } | null, kcalSuivi }
-let profil = charger('profil', null);
-export const lireProfil = () => profil;
-export function garderProfil(nouveau) {
-  profil = nouveau;
-  return enregistrer('profil', profil);
+// Une fiche : { prenom, annee, sexe: 'femme' | 'homme' | null, taille (cm), activite, conditions: [], pesees: [{ jour, kg }], objectif: { depart, vise } | null, kcalSuivi }
+let foyer = charger('profil', null);
+if (!foyer?.personnes) foyer = { actif: 0, personnes: foyer?.annee ? [foyer] : [] }; // les premières versions ne gardaient qu'une fiche
+
+function garder(personnes, actif) {
+  foyer = { actif, personnes };
+  return enregistrer('profil', foyer);
 }
-/** Renvoie de quoi annuler. */
+/** La fiche affichée. */
+export const lireProfil = () => foyer.personnes[foyer.actif] ?? null;
+export const personnes = () => foyer.personnes.map((p, i) => ({ nom: p.prenom || `Personne ${i + 1}`, actif: i === foyer.actif }));
+export const choisirPersonne = (i) => garder(foyer.personnes, i);
+export const ajouterPersonne = (fiche) => garder([...foyer.personnes, fiche], foyer.personnes.length);
+export const garderProfil = (fiche) => (foyer.personnes.length ? garder(foyer.personnes.map((p, i) => (i === foyer.actif ? fiche : p)), foyer.actif) : ajouterPersonne(fiche));
+/** Efface la fiche affichée. Renvoie de quoi annuler. */
 export function effacerProfil() {
-  const avant = profil;
-  garderProfil(null);
-  return () => garderProfil(avant);
+  const { actif } = foyer;
+  const fiche = lireProfil();
+  garder(foyer.personnes.filter((p) => p !== fiche), 0);
+  return () => garder([...foyer.personnes.slice(0, actif), fiche, ...foyer.personnes.slice(actif)], actif);
 }
 
-export const a = (condition, p = profil) => Boolean(p?.conditions.includes(condition));
-/** Pour quelqu'un qui a eu un trouble alimentaire, les chiffres font plus de mal que de bien : on ne les montre nulle part. */
-export const sansChiffres = () => a('alimentaire');
+export const a = (condition, p = lireProfil()) => Boolean(p?.conditions.includes(condition));
+/** Pour quelqu'un qui a eu un trouble alimentaire, les chiffres font plus de mal que de bien : on ne les montre nulle part, à personne sur ce téléphone. */
+export const sansChiffres = () => foyer.personnes.some((p) => a('alimentaire', p));
+/** Un plat se partage : les recettes tiennent compte de toutes les fiches. */
+export const conditionsDuFoyer = () => [...new Set(foyer.personnes.flatMap((p) => p.conditions))];
 
 const arrondi = (n) => Math.round(n / 50) * 50;
 
+/** Calories par jour pour rester au même poids, et pour en perdre doucement (null s'il n'y a pas de marge). */
+function besoins(p, activite) {
+  const repos = 10 * p.pesees.at(-1).kg + 6.25 * p.taille - 5 * (new Date().getFullYear() - p.annee) + ({ femme: -161, homme: 5 }[p.sexe] ?? -78);
+  const stable = arrondi(repos * ACTIVITES[activite][2]);
+  const perdre = arrondi(Math.max(PLANCHER, repos, stable - Math.min(ECART_MAX, stable * 0.15)));
+  return { stable, perdre: stable - perdre < 100 ? null : perdre };
+}
+
 /**
  * Ce que Popote peut dire à cette personne.
- * { age, imc, repere, objectifPossible, cible, conseils: [], alertes: [] } ; repere et cible en kcal par jour, ou null.
+ * En kcal par jour, ou null : repere (rester au même poids), pourPerdre.cible (en perdre), cible (l'objectif choisi ou le chiffre du médecin).
  */
-export function situation(p = profil) {
+export function situation(p = lireProfil()) {
   if (!p) return null;
   const age = new Date().getFullYear() - p.annee;
   const kg = p.pesees.at(-1).kg;
   const imc = kg / (p.taille / 100) ** 2;
-  const s = { age, kg, imc: null, repere: null, objectifPossible: [], cible: null, conseils: [], alertes: [] };
+  const s = { age, kg, imc: null, repere: null, objectifPossible: [], pourPerdre: null, cible: null, selonActivite: [], conseils: [], alertes: [] };
 
   if (age < 18) {
     s.conseils.push('Avant 18 ans, le corps se construit : pas de calcul de calories ni d’objectif de poids ici. En cas d’inquiétude, le médecin ou le service de santé scolaire sont là pour ça.');
@@ -67,8 +85,8 @@ export function situation(p = profil) {
 
   s.imc = imc;
   const seuilBas = age >= 70 ? 22 : 18.5;
-  const repos = 10 * kg + 6.25 * p.taille - 5 * age + ({ femme: -161, homme: 5 }[p.sexe] ?? -78);
-  s.repere = arrondi(repos * ACTIVITES[p.activite][2]);
+  const { stable, perdre } = besoins(p, p.activite);
+  s.repere = stable;
   s.alertes.push(...perteRapide(p));
 
   if (imc < seuilBas) {
@@ -86,16 +104,26 @@ export function situation(p = profil) {
       : 'Perdre 5 à 10 % de son poids, doucement, fait déjà du bien à la santé. Un médecin peut accompagner.');
   }
 
+  if (sansChiffres()) {
+    return { ...s, imc: null, repere: null, objectifPossible: [], conseils: ['Popote n’affiche aucune calorie sur ce téléphone.'] };
+  }
+
+  s.selonActivite = Object.entries(ACTIVITES).map(([cle, [titre]]) => {
+    const b = besoins(p, cle);
+    return { cle, titre, stable: b.stable, perdre: s.objectifPossible.length ? b.perdre : null };
+  });
   if (p.kcalSuivi) {
     s.cible = p.kcalSuivi;
     s.suivi = true;
-  } else if (p.objectif && s.objectifPossible.length) {
-    const cible = arrondi(Math.max(PLANCHER, repos, s.repere - Math.min(ECART_MAX, s.repere * 0.15)));
-    if (s.repere - cible < 100) s.conseils.push('Le besoin estimé est déjà bas : manger encore moins fatiguerait sans aider. Mieux vaut bouger davantage et demander conseil au médecin.');
-    else {
-      s.cible = cible;
-      s.parMois = ((s.repere - cible) * 30) / KCAL_PAR_KG;
+  } else if (s.objectifPossible.length && !perdre) {
+    s.objectifPossible = [];
+    s.conseils.push('Le besoin estimé est déjà bas : manger encore moins fatiguerait sans aider. Mieux vaut bouger davantage et demander conseil au médecin.');
+  } else if (s.objectifPossible.length) {
+    s.pourPerdre = { cible: perdre, parMois: ((stable - perdre) * 30) / KCAL_PAR_KG };
+    if (p.objectif) {
       const reste = kg - p.objectif.vise;
+      s.cible = perdre;
+      s.parMois = s.pourPerdre.parMois;
       s.atteint = reste <= 0;
       s.mois = s.atteint ? 0 : Math.ceil(reste / s.parMois);
     }
@@ -115,11 +143,14 @@ function perteRapide(p) {
 
 /** Une pesée par jour : la dernière remplace celle du matin. */
 export function peser(kg, jour = aujourdhui()) {
+  const profil = lireProfil();
   const pesees = [...profil.pesees.filter((x) => x.jour !== jour), { jour, kg }].sort((x, y) => (x.jour > y.jour) - (x.jour < y.jour)).slice(-200);
   return garderProfil({ ...profil, pesees });
 }
 
+export const poidsVise = (kg, pourcent) => Math.round(kg * (1 - pourcent / 100) * 2) / 2;
 export function choisirObjectif(pourcent) {
+  const profil = lireProfil();
   const depart = profil.pesees.at(-1).kg;
-  garderProfil({ ...profil, objectif: pourcent ? { depart, vise: Math.round(depart * (1 - pourcent / 100) * 2) / 2 } : null });
+  garderProfil({ ...profil, objectif: pourcent ? { depart, vise: poidsVise(depart, pourcent) } : null });
 }
