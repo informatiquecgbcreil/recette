@@ -1,6 +1,6 @@
 import { annoncer, confirmer, dialogue, h, icone } from './dom.js';
 import * as sante from './sante.js';
-import { aujourdhui, jourLong } from './semaine.js';
+import { aujourdhui, jourLong, plusJours, septJours } from './semaine.js';
 
 const rafraichir = () => window.dispatchEvent(new Event('rafraichir'));
 const enKg = (n) => `${n.toLocaleString('fr-FR', { maximumFractionDigits: 1 })}\u00a0kg`;
@@ -24,6 +24,7 @@ export function vueSante() {
       s.repere && reperes(profil, s),
       s.conseils.map((t) => h('p', {}, t)),
       s.repere && pesees(profil),
+      s.repere && !sante.sansChiffres() && suivi(profil),
       s.repere && h('details', {}, h('summary', {}, 'D’où viennent ces chiffres ?'),
         h('table', {},
           h('thead', {}, h('tr', {}, h('th', {}, 'Calories par jour'), h('th', {}, 'Même poids'), s.objectifPossible.length > 0 && h('th', {}, 'En perdre'))),
@@ -61,6 +62,68 @@ function reperes(profil, s) {
     stable,
     h('div', { class: 'boutons' }, medecin),
   ];
+}
+
+function bilan(profil, fin) {
+  const jours = septJours(plusJours(fin, -6)).reverse();
+  const valeurs = jours.map(j => profil.journal?.[j]?.kcal).filter(n => Number.isFinite(n) && n > 0);
+  const moyenne = valeurs.length ? Math.round(valeurs.reduce((a, b) => a + b, 0) / valeurs.length) : null;
+  const points = profil.pesees.filter(p => p.jour >= plusJours(fin, -29) && p.jour <= fin);
+  return { jours, moyenne, nombre: valeurs.length, points };
+}
+
+function courbe(points, fin) {
+  if (points.length < 2) return h('p', { class: 'aide' }, 'La courbe apparaîtra avec deux pesées sur les 30 derniers jours.');
+  const poids = points.map(p => p.kg);
+  const bas = Math.min(...poids) - 0.5;
+  const haut = Math.max(...poids) + 0.5;
+  const svg = (tag, attrs) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  };
+  const graphe = svg('svg', { viewBox: '0 0 300 88', width: '100%', role: 'img',
+    'aria-label': points.map(p => jourLong(p.jour) + ' ' + enKg(p.kg)).join(', ') });
+  const coords = points.map(p => [
+    295 - 10 * Math.round((Date.parse(fin) - Date.parse(p.jour)) / 86400000),
+    5 + 78 * (haut - p.kg) / (haut - bas),
+  ]);
+  graphe.append(svg('polyline', { points: coords.join(' '), stroke: 'currentColor', 'stroke-width': 2, fill: 'none' }),
+    ...coords.map(([cx, cy]) => svg('circle', { cx, cy, r: 3, fill: 'currentColor' })));
+  const legende = p => jourLong(p.jour) + ' · ' + enKg(p.kg);
+  return [graphe, h('p', { class: 'aide' }, legende(points[0]) + ' → ' + legende(points.at(-1)))];
+}
+
+function suivi(profil) {
+  const fin = aujourdhui();
+  const { jours, moyenne, nombre, points } = bilan(profil, fin);
+  const ligne = jour => {
+    const note = profil.journal?.[jour] ?? {};
+    const titre = jour === fin ? 'Aujourd’hui' : jourLong(jour);
+    const champ = h('input', { type: 'text', inputmode: 'numeric', value: String(note.kcal ?? '') });
+    const ressenti = h('select', {}, ['', 'Encore faim', 'À ma faim', 'Très rassasié·e'].map(t =>
+      h('option', { selected: t === note.ressenti }, t || 'Non renseigné')));
+    const sauver = (effacer) => {
+      const brut = champ.value.trim();
+      if (!effacer && brut && !/^[1-9]\d{0,4}$/.test(brut)) return annoncer('Indiquer un total entier positif en kcal.');
+      const journal = Object.fromEntries(Object.entries(profil.journal ?? {}).filter(([j]) => j >= plusJours(fin, -29)));
+      if (effacer) delete journal[jour];
+      else journal[jour] = { kcal: brut ? Number(brut) : null, ressenti: ressenti.selectedIndex ? ressenti.value : '' };
+      sante.garderProfil({ ...profil, journal });
+      rafraichir();
+      annoncer(effacer ? 'Journée effacée' : 'Journée enregistrée');
+    };
+    return h('details', {}, h('summary', {}, titre, ' · ', note.kcal ? enKcal(note.kcal) : 'À compléter', note.ressenti && ' · ' + note.ressenti),
+      h('form', { onsubmit: e => { e.preventDefault(); sauver(false); } },
+        h('label', { class: 'champ' }, 'Total consommé sur la journée, en kcal', champ),
+        h('label', { class: 'champ' }, 'Ressenti après les repas (facultatif)', ressenti),
+        h('div', { class: 'boutons' }, h('button', { type: 'submit' }, 'Enregistrer'),
+          profil.journal?.[jour] && h('button', { type: 'button', onclick: () => sauver(true) }, 'Effacer la saisie'))));
+  };
+  return h('section', {}, h('h2', {}, 'Mon journal sur 7 jours'),
+    h('p', {}, moyenne ? 'Moyenne des jours saisis · ' + enKcal(moyenne) + '/jour (' + nombre + '/7)' : 'Aucun total renseigné sur les 7 derniers jours.'),
+    h('p', { class: 'aide' }, 'Note le total une fois la journée terminée, boissons et collations comprises. Les jours sans total et les menus prévus sont exclus. Un repas plus copieux ne demande aucune compensation.'),
+    jours.map(ligne), h('h2', {}, 'Mon poids sur 30 jours'), courbe(points, fin));
 }
 
 function pesees(profil) {
@@ -114,7 +177,7 @@ function remplir(profil) {
       if (JSON.stringify(conditions) !== JSON.stringify(profil?.conditions ?? [])) nouveau.objectif = null;
       // Un âge corrigé aussi. Et si le sexe change, c'est quelqu'un d'autre : on repart de zéro.
       if (nouveau.annee !== profil?.annee) nouveau.objectif = null;
-      if (profil?.sexe && nouveau.sexe && nouveau.sexe !== profil.sexe) Object.assign(nouveau, { objectif: null, kcalSuivi: null, pesees: [] });
+      if (profil?.sexe && nouveau.sexe && nouveau.sexe !== profil.sexe) Object.assign(nouveau, { objectif: null, kcalSuivi: null, journal: {}, pesees: [] });
       if (profil) sante.garderProfil(nouveau);
       else sante.ajouterPersonne(nouveau);
       if (kg !== nouveau.pesees.at(-1)?.kg) sante.peser(kg);
